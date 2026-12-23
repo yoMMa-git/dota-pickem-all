@@ -149,8 +149,7 @@ activemq-data/
 # SageMath parsed files
 *.sage.py
 
-# Environments
-.env
+# Virtual environments
 .envrc
 .venv
 env/
@@ -218,3 +217,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local credentials and environment configuration
+/env
+.env
+.env.*
+!.env.example
+!.env.template
+/.aws/
+
+# Local development tools
+/.codex/
+/.agents/

@@ -1,0 +1,210 @@
+{
+  "version": "7.42a-r1",
+  "ability_tags": {
+    "mana_loss": [
+      "antimage_mana_break",
+      "lion_mana_drain"
+    ],
+    "mana_defense": [
+      "medusa_mana_shield"
+    ],
+    "execute": [
+      "axe_culling_blade"
+    ],
+    "death_save": [
+      "dazzle_shallow_grave",
+      "oracle_false_promise"
+    ],
+    "reveal": [
+      "bounty_hunter_track",
+      "slardar_amplify_damage"
+    ],
+    "invisibility": [
+      "riki_backstab",
+      "bounty_hunter_wind_walk",
+      "clinkz_wind_walk",
+      "nyx_assassin_vendetta",
+      "weaver_shukuchi"
+    ],
+    "hold": [
+      "sven_storm_bolt",
+      "lion_impale",
+      "shadow_shaman_shackles",
+      "crystal_maiden_frostbite",
+      "bane_fiends_grip"
+    ],
+    "delayed_hit": [
+      "kunkka_torrent",
+      "lina_light_strike_array",
+      "leshrac_split_earth",
+      "mirana_arrow",
+      "centaur_hoof_stomp"
+    ],
+    "area_damage": [
+      "sven_great_cleave",
+      "earthshaker_echo_slam",
+      "jakiro_macropyre",
+      "abyssal_underlord_firestorm",
+      "snapfire_mortimer_kisses"
+    ],
+    "illusions": [
+      "phantom_lancer_juxtapose",
+      "naga_siren_mirror_image",
+      "terrorblade_conjure_image"
+    ],
+    "heal": [
+      "oracle_purifying_flames",
+      "pudge_dismember",
+      "necrolyte_sadist",
+      "dazzle_shadow_wave",
+      "witch_doctor_voodoo_restoration",
+      "necrolyte_death_pulse"
+    ],
+    "basic_debuff": [
+      "silencer_global_silence",
+      "death_prophet_silence",
+      "crystal_maiden_frostbite"
+    ],
+    "strong_debuff": [
+      "sven_storm_bolt",
+      "lion_impale",
+      "shadow_shaman_shackles"
+    ],
+    "ally_strong_dispel": [
+      "abaddon_aphotic_shield",
+      "legion_commander_press_the_attack",
+      "oracle_false_promise"
+    ]
+  },
+  "item_tags": {
+    "reveal": [
+      "dust",
+      "ward_sentry",
+      "gem",
+      "essence_distiller"
+    ],
+    "heal_reduction": [
+      "spirit_vessel",
+      "shivas_guard",
+      "skadi"
+    ],
+    "area_damage": [
+      "maelstrom",
+      "mjollnir",
+      "bfury",
+      "radiance"
+    ],
+    "mana_loss": [
+      "diffusal_blade",
+      "disperser"
+    ],
+    "ally_basic_dispel": [
+      "lotus_orb"
+    ],
+    "self_basic_dispel": [
+      "manta",
+      "guardian_greaves"
+    ],
+    "hold": [
+      "rod_of_atos",
+      "sheepstick"
+    ]
+  },
+  "rules": [
+    {
+      "id": "mana",
+      "kind": "versus",
+      "effect": "mana_loss",
+      "target": "mana_defense",
+      "condition": "Потеря маны ослабляет защиту, пока удаётся применять источник выжигания или откачки."
+    },
+    {
+      "id": "execute",
+      "kind": "versus",
+      "effect": "execute",
+      "target": "death_save",
+      "condition": "Казнь проходит через этот эффект спасения только при достижении порога здоровья цели.",
+      "source": "https://liquipedia.net/dota2/Axe"
+    },
+    {
+      "id": "vision",
+      "kind": "versus",
+      "effect": "reveal",
+      "target": "invisibility",
+      "condition": "Обнаружение действует при попадании эффекта на цель или пока она в зоне обзора."
+    },
+    {
+      "id": "illusions",
+      "kind": "versus",
+      "effect": "area_damage",
+      "target": "illusions",
+      "condition": "Урон задевает несколько иллюзий, когда они находятся в области действия."
+    },
+    {
+      "id": "recovery",
+      "kind": "versus",
+      "effect": "heal_reduction",
+      "target": "heal",
+      "condition": "Для снижения восстановления эффект должен действовать на получателя лечения."
+    },
+    {
+      "id": "setup",
+      "kind": "with",
+      "effect": "hold",
+      "target": "delayed_hit",
+      "condition": "Союзники должны совместить удержание цели с попаданием отложенной способности."
+    },
+    {
+      "id": "cleanse_basic",
+      "kind": "versus",
+      "effect": "ally_basic_dispel",
+      "target": "basic_debuff",
+      "condition": "Базовое развеивание снимает эффект с выбранного союзника после наложения."
+    },
+    {
+      "id": "self_cleanse",
+      "kind": "versus",
+      "effect": "self_basic_dispel",
+      "target": "basic_debuff",
+      "condition": "Предмет снимает эффект только с владельца, если тот может его активировать."
+    },
+    {
+      "id": "strong_cleanse",
+      "kind": "versus",
+      "effect": "ally_strong_dispel",
+      "target": "strong_debuff",
+      "condition": "Заклинатель должен иметь возможность применить сильное развеивание к союзнику."
+    },
+    {
+      "id": "strong_basic",
+      "kind": "versus",
+      "effect": "ally_strong_dispel",
+      "target": "basic_debuff",
+      "condition": "Сильное развеивание доступно и применяется к союзнику после наложения эффекта."
+    }
+  ],
+  "item_constraints": {
+    "bfury": {
+      "attack_type": "Melee",
+      "condition": "Для урона по группе нужна атака ближнего боя."
+    },
+    "essence_distiller": {
+      "condition": "Нужен заряд. Примените на видимого врага или установите в точке, где он пройдёт."
+    },
+    "spirit_vessel": {
+      "condition": "Нужен заряд и возможность применить к нужной цели."
+    },
+    "ward_sentry": {
+      "condition": "Установите рядом и обеспечьте обычный обзор области."
+    },
+    "gem": {
+      "condition": "Носитель должен быть рядом. При смерти он теряет предмет."
+    },
+    "diffusal_blade": {
+      "condition": "Владелец должен регулярно попадать атаками по цели."
+    },
+    "rod_of_atos": {
+      "condition": "Союзник должен успеть применить способность до окончания корней."
+    }
+  }
+}

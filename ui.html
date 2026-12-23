@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dota Pick’em All · Драфт</title><link rel="stylesheet" href="/static/draft.css">
+<script src="/static/draft.js" defer></script></head>
+<body><header><div class="wrap bar"><span class="brand"><i aria-hidden="true">◈</i> PICK’EM ALL</span><span class="patch"><b></b> Патч 7.42a</span></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Студия драфта</h1><p>Соберите составы и подберите героя на свою позицию.</p></div></div>
+<div class="layout"><aside class="panel board"><div class="panel-head"><h2>Ваш драфт</h2><button id="clear" class="link">Сбросить</button></div>
+<div id="lineups"></div><div class="board-actions"><label class="role">Позиция следующего пика<select id="role"><option value="carry">Керри</option><option value="mid">Мид</option><option value="offlane">Офлейн</option><option value="soft_support">Четвёрка</option><option value="hard_support">Пятёрка</option></select></label>
+<button id="analyze" class="primary">Разобрать драфт <span aria-hidden="true">→</span></button></div><p id="status" role="status"></p></aside><section class="library panel" aria-labelledby="galleryTitle">
+<div class="panel-head"><h2 id="galleryTitle">Герои</h2><span id="count"></span></div>
+<div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск героя" aria-label="Поиск героя" autocomplete="off"></label>
+<label class="filter"><select id="attribute" aria-label="Основной атрибут"><option value="">Все атрибуты</option><option value="str">Сила</option><option value="agi">Ловкость</option><option value="int">Интеллект</option><option value="all">Универсальные</option></select></label></div>
+<p id="destination" aria-live="polite"></p>
+<div id="gallery" aria-label="Портреты героев"></div></section>
+</div>
+<section id="results" hidden><h2>Рекомендации</h2><p id="version"></p><div id="cards"></div><div id="lanes"></div><div id="reviews"></div></section></main>
+</body></html>

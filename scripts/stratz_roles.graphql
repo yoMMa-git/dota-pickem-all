@@ -1,0 +1,7 @@
+{ heroStats {
+carry: winDay(positionIds:[POSITION_1], gameModeIds:[ALL_PICK_RANKED],take:3) { day heroId matchCount winCount }
+mid: winDay(positionIds:[POSITION_2], gameModeIds:[ALL_PICK_RANKED],take:3) { day heroId matchCount winCount }
+offlane: winDay(positionIds:[POSITION_3], gameModeIds:[ALL_PICK_RANKED],take:3) { day heroId matchCount winCount }
+soft_support: winDay(positionIds:[POSITION_4], gameModeIds:[ALL_PICK_RANKED],take:3) { day heroId matchCount winCount }
+hard_support: winDay(positionIds:[POSITION_5], gameModeIds:[ALL_PICK_RANKED],take:3) { day heroId matchCount winCount }
+} }

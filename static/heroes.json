@@ -1,0 +1,510 @@
+{
+  "antimage": {
+    "name": "Anti-Mage",
+    "attribute": "agi"
+  },
+  "axe": {
+    "name": "Axe",
+    "attribute": "str"
+  },
+  "bane": {
+    "name": "Bane",
+    "attribute": "all"
+  },
+  "bloodseeker": {
+    "name": "Bloodseeker",
+    "attribute": "agi"
+  },
+  "crystal_maiden": {
+    "name": "Crystal Maiden",
+    "attribute": "int"
+  },
+  "drow_ranger": {
+    "name": "Drow Ranger",
+    "attribute": "agi"
+  },
+  "earthshaker": {
+    "name": "Earthshaker",
+    "attribute": "str"
+  },
+  "juggernaut": {
+    "name": "Juggernaut",
+    "attribute": "agi"
+  },
+  "mirana": {
+    "name": "Mirana",
+    "attribute": "agi"
+  },
+  "morphling": {
+    "name": "Morphling",
+    "attribute": "agi"
+  },
+  "nevermore": {
+    "name": "Shadow Fiend",
+    "attribute": "agi"
+  },
+  "phantom_lancer": {
+    "name": "Phantom Lancer",
+    "attribute": "agi"
+  },
+  "puck": {
+    "name": "Puck",
+    "attribute": "int"
+  },
+  "pudge": {
+    "name": "Pudge",
+    "attribute": "str"
+  },
+  "razor": {
+    "name": "Razor",
+    "attribute": "agi"
+  },
+  "sand_king": {
+    "name": "Sand King",
+    "attribute": "all"
+  },
+  "storm_spirit": {
+    "name": "Storm Spirit",
+    "attribute": "int"
+  },
+  "sven": {
+    "name": "Sven",
+    "attribute": "str"
+  },
+  "tiny": {
+    "name": "Tiny",
+    "attribute": "str"
+  },
+  "vengefulspirit": {
+    "name": "Vengeful Spirit",
+    "attribute": "agi"
+  },
+  "windrunner": {
+    "name": "Windranger",
+    "attribute": "all"
+  },
+  "zuus": {
+    "name": "Zeus",
+    "attribute": "int"
+  },
+  "kunkka": {
+    "name": "Kunkka",
+    "attribute": "str"
+  },
+  "lina": {
+    "name": "Lina",
+    "attribute": "int"
+  },
+  "lion": {
+    "name": "Lion",
+    "attribute": "int"
+  },
+  "shadow_shaman": {
+    "name": "Shadow Shaman",
+    "attribute": "int"
+  },
+  "slardar": {
+    "name": "Slardar",
+    "attribute": "str"
+  },
+  "tidehunter": {
+    "name": "Tidehunter",
+    "attribute": "str"
+  },
+  "witch_doctor": {
+    "name": "Witch Doctor",
+    "attribute": "int"
+  },
+  "lich": {
+    "name": "Lich",
+    "attribute": "int"
+  },
+  "riki": {
+    "name": "Riki",
+    "attribute": "agi"
+  },
+  "enigma": {
+    "name": "Enigma",
+    "attribute": "all"
+  },
+  "tinker": {
+    "name": "Tinker",
+    "attribute": "int"
+  },
+  "sniper": {
+    "name": "Sniper",
+    "attribute": "agi"
+  },
+  "necrolyte": {
+    "name": "Necrophos",
+    "attribute": "int"
+  },
+  "warlock": {
+    "name": "Warlock",
+    "attribute": "int"
+  },
+  "beastmaster": {
+    "name": "Beastmaster",
+    "attribute": "all"
+  },
+  "queenofpain": {
+    "name": "Queen of Pain",
+    "attribute": "int"
+  },
+  "venomancer": {
+    "name": "Venomancer",
+    "attribute": "all"
+  },
+  "faceless_void": {
+    "name": "Faceless Void",
+    "attribute": "agi"
+  },
+  "skeleton_king": {
+    "name": "Wraith King",
+    "attribute": "str"
+  },
+  "death_prophet": {
+    "name": "Death Prophet",
+    "attribute": "all"
+  },
+  "phantom_assassin": {
+    "name": "Phantom Assassin",
+    "attribute": "agi"
+  },
+  "pugna": {
+    "name": "Pugna",
+    "attribute": "int"
+  },
+  "templar_assassin": {
+    "name": "Templar Assassin",
+    "attribute": "agi"
+  },
+  "viper": {
+    "name": "Viper",
+    "attribute": "agi"
+  },
+  "luna": {
+    "name": "Luna",
+    "attribute": "agi"
+  },
+  "dragon_knight": {
+    "name": "Dragon Knight",
+    "attribute": "str"
+  },
+  "dazzle": {
+    "name": "Dazzle",
+    "attribute": "all"
+  },
+  "rattletrap": {
+    "name": "Clockwerk",
+    "attribute": "str"
+  },
+  "leshrac": {
+    "name": "Leshrac",
+    "attribute": "int"
+  },
+  "furion": {
+    "name": "Nature's Prophet",
+    "attribute": "all"
+  },
+  "life_stealer": {
+    "name": "Lifestealer",
+    "attribute": "str"
+  },
+  "dark_seer": {
+    "name": "Dark Seer",
+    "attribute": "int"
+  },
+  "clinkz": {
+    "name": "Clinkz",
+    "attribute": "agi"
+  },
+  "omniknight": {
+    "name": "Omniknight",
+    "attribute": "str"
+  },
+  "enchantress": {
+    "name": "Enchantress",
+    "attribute": "int"
+  },
+  "huskar": {
+    "name": "Huskar",
+    "attribute": "str"
+  },
+  "night_stalker": {
+    "name": "Night Stalker",
+    "attribute": "str"
+  },
+  "broodmother": {
+    "name": "Broodmother",
+    "attribute": "agi"
+  },
+  "bounty_hunter": {
+    "name": "Bounty Hunter",
+    "attribute": "agi"
+  },
+  "weaver": {
+    "name": "Weaver",
+    "attribute": "agi"
+  },
+  "jakiro": {
+    "name": "Jakiro",
+    "attribute": "int"
+  },
+  "batrider": {
+    "name": "Batrider",
+    "attribute": "all"
+  },
+  "chen": {
+    "name": "Chen",
+    "attribute": "int"
+  },
+  "spectre": {
+    "name": "Spectre",
+    "attribute": "agi"
+  },
+  "ancient_apparition": {
+    "name": "Ancient Apparition",
+    "attribute": "int"
+  },
+  "doom_bringer": {
+    "name": "Doom",
+    "attribute": "str"
+  },
+  "ursa": {
+    "name": "Ursa",
+    "attribute": "agi"
+  },
+  "spirit_breaker": {
+    "name": "Spirit Breaker",
+    "attribute": "str"
+  },
+  "gyrocopter": {
+    "name": "Gyrocopter",
+    "attribute": "agi"
+  },
+  "alchemist": {
+    "name": "Alchemist",
+    "attribute": "str"
+  },
+  "invoker": {
+    "name": "Invoker",
+    "attribute": "int"
+  },
+  "silencer": {
+    "name": "Silencer",
+    "attribute": "int"
+  },
+  "obsidian_destroyer": {
+    "name": "Outworld Destroyer",
+    "attribute": "int"
+  },
+  "lycan": {
+    "name": "Lycan",
+    "attribute": "str"
+  },
+  "brewmaster": {
+    "name": "Brewmaster",
+    "attribute": "all"
+  },
+  "shadow_demon": {
+    "name": "Shadow Demon",
+    "attribute": "int"
+  },
+  "lone_druid": {
+    "name": "Lone Druid",
+    "attribute": "agi"
+  },
+  "chaos_knight": {
+    "name": "Chaos Knight",
+    "attribute": "str"
+  },
+  "meepo": {
+    "name": "Meepo",
+    "attribute": "all"
+  },
+  "treant": {
+    "name": "Treant Protector",
+    "attribute": "str"
+  },
+  "ogre_magi": {
+    "name": "Ogre Magi",
+    "attribute": "str"
+  },
+  "undying": {
+    "name": "Undying",
+    "attribute": "str"
+  },
+  "rubick": {
+    "name": "Rubick",
+    "attribute": "int"
+  },
+  "disruptor": {
+    "name": "Disruptor",
+    "attribute": "int"
+  },
+  "nyx_assassin": {
+    "name": "Nyx Assassin",
+    "attribute": "all"
+  },
+  "naga_siren": {
+    "name": "Naga Siren",
+    "attribute": "agi"
+  },
+  "keeper_of_the_light": {
+    "name": "Keeper of the Light",
+    "attribute": "int"
+  },
+  "wisp": {
+    "name": "Io",
+    "attribute": "all"
+  },
+  "visage": {
+    "name": "Visage",
+    "attribute": "all"
+  },
+  "slark": {
+    "name": "Slark",
+    "attribute": "agi"
+  },
+  "medusa": {
+    "name": "Medusa",
+    "attribute": "agi"
+  },
+  "troll_warlord": {
+    "name": "Troll Warlord",
+    "attribute": "agi"
+  },
+  "centaur": {
+    "name": "Centaur Warrunner",
+    "attribute": "str"
+  },
+  "magnataur": {
+    "name": "Magnus",
+    "attribute": "all"
+  },
+  "shredder": {
+    "name": "Timbersaw",
+    "attribute": "str"
+  },
+  "bristleback": {
+    "name": "Bristleback",
+    "attribute": "str"
+  },
+  "tusk": {
+    "name": "Tusk",
+    "attribute": "str"
+  },
+  "skywrath_mage": {
+    "name": "Skywrath Mage",
+    "attribute": "int"
+  },
+  "abaddon": {
+    "name": "Abaddon",
+    "attribute": "all"
+  },
+  "elder_titan": {
+    "name": "Elder Titan",
+    "attribute": "str"
+  },
+  "legion_commander": {
+    "name": "Legion Commander",
+    "attribute": "str"
+  },
+  "techies": {
+    "name": "Techies",
+    "attribute": "all"
+  },
+  "ember_spirit": {
+    "name": "Ember Spirit",
+    "attribute": "agi"
+  },
+  "earth_spirit": {
+    "name": "Earth Spirit",
+    "attribute": "str"
+  },
+  "abyssal_underlord": {
+    "name": "Underlord",
+    "attribute": "str"
+  },
+  "terrorblade": {
+    "name": "Terrorblade",
+    "attribute": "agi"
+  },
+  "phoenix": {
+    "name": "Phoenix",
+    "attribute": "str"
+  },
+  "oracle": {
+    "name": "Oracle",
+    "attribute": "int"
+  },
+  "winter_wyvern": {
+    "name": "Winter Wyvern",
+    "attribute": "int"
+  },
+  "arc_warden": {
+    "name": "Arc Warden",
+    "attribute": "all"
+  },
+  "monkey_king": {
+    "name": "Monkey King",
+    "attribute": "agi"
+  },
+  "dark_willow": {
+    "name": "Dark Willow",
+    "attribute": "int"
+  },
+  "pangolier": {
+    "name": "Pangolier",
+    "attribute": "all"
+  },
+  "grimstroke": {
+    "name": "Grimstroke",
+    "attribute": "int"
+  },
+  "hoodwink": {
+    "name": "Hoodwink",
+    "attribute": "agi"
+  },
+  "void_spirit": {
+    "name": "Void Spirit",
+    "attribute": "all"
+  },
+  "snapfire": {
+    "name": "Snapfire",
+    "attribute": "all"
+  },
+  "mars": {
+    "name": "Mars",
+    "attribute": "str"
+  },
+  "ringmaster": {
+    "name": "Ringmaster",
+    "attribute": "int"
+  },
+  "dawnbreaker": {
+    "name": "Dawnbreaker",
+    "attribute": "str"
+  },
+  "marci": {
+    "name": "Marci",
+    "attribute": "all"
+  },
+  "primal_beast": {
+    "name": "Primal Beast",
+    "attribute": "str"
+  },
+  "muerta": {
+    "name": "Muerta",
+    "attribute": "int"
+  },
+  "kez": {
+    "name": "Kez",
+    "attribute": "agi"
+  },
+  "largo": {
+    "name": "Largo",
+    "attribute": "str"
+  }
+}

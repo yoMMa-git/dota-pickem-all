@@ -1,0 +1,450 @@
+[
+  {
+    "match": 9127287000,
+    "actual": "templar_assassin",
+    "target_role": "carry",
+    "ally_positions": {},
+    "enemy_positions": {
+      "mid": "invoker"
+    }
+  },
+  {
+    "match": 9127314000,
+    "actual": "lina",
+    "target_role": "mid",
+    "ally_positions": {
+      "soft_support": "pudge",
+      "carry": "faceless_void",
+      "offlane": "razor"
+    },
+    "enemy_positions": {
+      "offlane": "abyssal_underlord"
+    }
+  },
+  {
+    "match": 9127521000,
+    "actual": "dragon_knight",
+    "target_role": "offlane",
+    "ally_positions": {
+      "mid": "lina",
+      "carry": "clinkz",
+      "soft_support": "pudge",
+      "hard_support": "disruptor"
+    },
+    "enemy_positions": {
+      "carry": "monkey_king",
+      "hard_support": "warlock",
+      "offlane": "magnataur",
+      "mid": "obsidian_destroyer",
+      "soft_support": "hoodwink"
+    }
+  },
+  {
+    "match": 9127620000,
+    "actual": "treant",
+    "target_role": "soft_support",
+    "ally_positions": {},
+    "enemy_positions": {
+      "mid": "silencer"
+    }
+  },
+  {
+    "match": 9127755000,
+    "actual": "lion",
+    "target_role": "hard_support",
+    "ally_positions": {
+      "offlane": "magnataur",
+      "carry": "spectre",
+      "soft_support": "zuus",
+      "mid": "sniper"
+    },
+    "enemy_positions": {}
+  },
+  {
+    "match": 9127764000,
+    "actual": "monkey_king",
+    "target_role": "carry",
+    "ally_positions": {
+      "soft_support": "centaur",
+      "hard_support": "sniper",
+      "mid": "clinkz",
+      "offlane": "naga_siren"
+    },
+    "enemy_positions": {
+      "mid": "earthshaker",
+      "carry": "riki",
+      "offlane": "axe",
+      "soft_support": "pugna",
+      "hard_support": "windrunner"
+    }
+  },
+  {
+    "match": 9127863000,
+    "actual": "troll_warlord",
+    "target_role": "mid",
+    "ally_positions": {},
+    "enemy_positions": {
+      "hard_support": "shadow_demon"
+    }
+  },
+  {
+    "match": 9128025000,
+    "actual": "night_stalker",
+    "target_role": "offlane",
+    "ally_positions": {
+      "hard_support": "shadow_shaman",
+      "soft_support": "pudge"
+    },
+    "enemy_positions": {
+      "carry": "juggernaut",
+      "hard_support": "rattletrap"
+    }
+  },
+  {
+    "match": 9128034000,
+    "actual": "spirit_breaker",
+    "target_role": "soft_support",
+    "ally_positions": {
+      "hard_support": "disruptor",
+      "offlane": "legion_commander",
+      "mid": "silencer",
+      "carry": "phantom_assassin"
+    },
+    "enemy_positions": {
+      "offlane": "death_prophet",
+      "soft_support": "razor",
+      "mid": "pangolier",
+      "hard_support": "zuus",
+      "carry": "antimage"
+    }
+  },
+  {
+    "match": 9128070000,
+    "actual": "witch_doctor",
+    "target_role": "hard_support",
+    "ally_positions": {
+      "soft_support": "pudge"
+    },
+    "enemy_positions": {}
+  },
+  {
+    "match": 9128088000,
+    "actual": "monkey_king",
+    "target_role": "carry",
+    "ally_positions": {
+      "offlane": "lycan"
+    },
+    "enemy_positions": {
+      "carry": "slark",
+      "offlane": "ogre_magi",
+      "hard_support": "mirana"
+    }
+  },
+  {
+    "match": 9128115000,
+    "actual": "monkey_king",
+    "target_role": "mid",
+    "ally_positions": {
+      "carry": "vengefulspirit",
+      "offlane": "dawnbreaker",
+      "soft_support": "sniper",
+      "hard_support": "undying"
+    },
+    "enemy_positions": {
+      "offlane": "legion_commander",
+      "soft_support": "shadow_shaman",
+      "mid": "sand_king",
+      "carry": "phantom_assassin",
+      "hard_support": "queenofpain"
+    }
+  },
+  {
+    "match": 9128169000,
+    "actual": "mars",
+    "target_role": "offlane",
+    "ally_positions": {
+      "hard_support": "snapfire"
+    },
+    "enemy_positions": {}
+  },
+  {
+    "match": 9128223000,
+    "actual": "queenofpain",
+    "target_role": "soft_support",
+    "ally_positions": {
+      "hard_support": "ogre_magi",
+      "mid": "storm_spirit"
+    },
+    "enemy_positions": {
+      "carry": "phantom_assassin",
+      "soft_support": "rubick"
+    }
+  },
+  {
+    "match": 9128232000,
+    "actual": "ringmaster",
+    "target_role": "hard_support",
+    "ally_positions": {
+      "mid": "magnataur",
+      "carry": "kez",
+      "soft_support": "invoker",
+      "offlane": "night_stalker"
+    },
+    "enemy_positions": {
+      "offlane": "largo",
+      "soft_support": "hoodwink",
+      "mid": "pangolier",
+      "hard_support": "crystal_maiden",
+      "carry": "terrorblade"
+    }
+  },
+  {
+    "match": 9128241000,
+    "actual": "faceless_void",
+    "target_role": "carry",
+    "ally_positions": {},
+    "enemy_positions": {
+      "carry": "luna"
+    }
+  },
+  {
+    "match": 9128250000,
+    "actual": "sniper",
+    "target_role": "mid",
+    "ally_positions": {
+      "soft_support": "snapfire",
+      "hard_support": "grimstroke"
+    },
+    "enemy_positions": {
+      "carry": "abaddon",
+      "mid": "sand_king"
+    }
+  },
+  {
+    "match": 9128304000,
+    "actual": "mars",
+    "target_role": "offlane",
+    "ally_positions": {
+      "hard_support": "techies",
+      "carry": "drow_ranger",
+      "soft_support": "enigma",
+      "mid": "ancient_apparition"
+    },
+    "enemy_positions": {
+      "hard_support": "spirit_breaker",
+      "offlane": "legion_commander",
+      "mid": "invoker",
+      "soft_support": "skywrath_mage",
+      "carry": "monkey_king"
+    }
+  },
+  {
+    "match": 9128331000,
+    "actual": "bane",
+    "target_role": "soft_support",
+    "ally_positions": {},
+    "enemy_positions": {
+      "soft_support": "witch_doctor"
+    }
+  },
+  {
+    "match": 9128358000,
+    "actual": "crystal_maiden",
+    "target_role": "hard_support",
+    "ally_positions": {
+      "carry": "riki",
+      "offlane": "omniknight",
+      "soft_support": "vengefulspirit"
+    },
+    "enemy_positions": {
+      "hard_support": "ancient_apparition"
+    }
+  },
+  {
+    "match": 9128475000,
+    "actual": "clinkz",
+    "target_role": "carry",
+    "ally_positions": {
+      "soft_support": "pudge",
+      "mid": "broodmother",
+      "offlane": "skeleton_king",
+      "hard_support": "phantom_assassin"
+    },
+    "enemy_positions": {
+      "hard_support": "crystal_maiden",
+      "carry": "templar_assassin",
+      "offlane": "sand_king",
+      "mid": "nevermore",
+      "soft_support": "batrider"
+    }
+  },
+  {
+    "match": 9128565000,
+    "actual": "earthshaker",
+    "target_role": "mid",
+    "ally_positions": {
+      "offlane": "night_stalker"
+    },
+    "enemy_positions": {}
+  },
+  {
+    "match": 9128601000,
+    "actual": "beastmaster",
+    "target_role": "offlane",
+    "ally_positions": {
+      "hard_support": "tusk"
+    },
+    "enemy_positions": {
+      "carry": "bloodseeker",
+      "offlane": "abaddon",
+      "mid": "queenofpain"
+    }
+  },
+  {
+    "match": 9128655000,
+    "actual": "pugna",
+    "target_role": "soft_support",
+    "ally_positions": {
+      "carry": "riki",
+      "mid": "tinker",
+      "offlane": "legion_commander",
+      "hard_support": "grimstroke"
+    },
+    "enemy_positions": {
+      "hard_support": "crystal_maiden",
+      "carry": "medusa",
+      "mid": "dragon_knight",
+      "offlane": "mars",
+      "soft_support": "queenofpain"
+    }
+  },
+  {
+    "match": 9128682000,
+    "actual": "omniknight",
+    "target_role": "hard_support",
+    "ally_positions": {},
+    "enemy_positions": {
+      "offlane": "necrolyte"
+    }
+  },
+  {
+    "match": 9128736000,
+    "actual": "phantom_lancer",
+    "target_role": "carry",
+    "ally_positions": {
+      "mid": "invoker",
+      "hard_support": "shadow_demon"
+    },
+    "enemy_positions": {
+      "soft_support": "spirit_breaker",
+      "carry": "antimage"
+    }
+  },
+  {
+    "match": 9128781000,
+    "actual": "magnataur",
+    "target_role": "mid",
+    "ally_positions": {
+      "carry": "riki",
+      "offlane": "tiny",
+      "soft_support": "invoker",
+      "hard_support": "ancient_apparition"
+    },
+    "enemy_positions": {
+      "soft_support": "windrunner",
+      "offlane": "doom_bringer",
+      "hard_support": "bane",
+      "carry": "void_spirit",
+      "mid": "skeleton_king"
+    }
+  },
+  {
+    "match": 9128799000,
+    "actual": "axe",
+    "target_role": "offlane",
+    "ally_positions": {
+      "hard_support": "silencer"
+    },
+    "enemy_positions": {}
+  },
+  {
+    "match": 9128943000,
+    "actual": "warlock",
+    "target_role": "soft_support",
+    "ally_positions": {
+      "hard_support": "witch_doctor"
+    },
+    "enemy_positions": {
+      "soft_support": "shadow_shaman",
+      "offlane": "chaos_knight",
+      "hard_support": "mirana"
+    }
+  },
+  {
+    "match": 9129006000,
+    "actual": "gyrocopter",
+    "target_role": "hard_support",
+    "ally_positions": {
+      "mid": "enigma",
+      "offlane": "slark",
+      "soft_support": "lion",
+      "carry": "juggernaut"
+    },
+    "enemy_positions": {
+      "offlane": "skeleton_king",
+      "mid": "ogre_magi",
+      "carry": "phantom_assassin",
+      "hard_support": "shadow_shaman",
+      "soft_support": "necrolyte"
+    }
+  },
+  {
+    "match": 9129132000,
+    "actual": "monkey_king",
+    "target_role": "carry",
+    "ally_positions": {},
+    "enemy_positions": {
+      "offlane": "dawnbreaker"
+    }
+  },
+  {
+    "match": 9129141000,
+    "actual": "furion",
+    "target_role": "mid",
+    "ally_positions": {
+      "hard_support": "silencer"
+    },
+    "enemy_positions": {
+      "hard_support": "hoodwink",
+      "mid": "clinkz",
+      "carry": "life_stealer"
+    }
+  },
+  {
+    "match": 9129213000,
+    "actual": "slardar",
+    "target_role": "offlane",
+    "ally_positions": {
+      "hard_support": "lion",
+      "soft_support": "rubick",
+      "mid": "abaddon",
+      "carry": "sniper"
+    },
+    "enemy_positions": {
+      "carry": "dragon_knight",
+      "mid": "kez",
+      "soft_support": "witch_doctor",
+      "hard_support": "grimstroke",
+      "offlane": "pudge"
+    }
+  },
+  {
+    "match": 9129222000,
+    "actual": "clinkz",
+    "target_role": "soft_support",
+    "ally_positions": {
+      "offlane": "abaddon"
+    },
+    "enemy_positions": {}
+  }
+]
