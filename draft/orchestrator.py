@@ -29,7 +29,7 @@ def score_weights(n, fields, curve="linear"):
     return weights
 
 
-def score_candidates(candidates, meta_results, matchup_results, n, curve):
+def score_candidates(candidates, meta_results, matchup_results, n, curve, limit=3):
     ranked = []
     if not candidates:
         return []
@@ -49,11 +49,11 @@ def score_candidates(candidates, meta_results, matchup_results, n, curve):
     return [
         DraftPick(hero=h["hero"], rank=i, wins=h["wins"], games=h["games"],
                   win_rate=h["wins"] / h["games"], score=score, breakdown=breakdown)
-        for i, (score, _, h, breakdown) in enumerate(ranked[:3], start=1)
+        for i, (score, _, h, breakdown) in enumerate(ranked[:limit], start=1)
     ]
 
 
-def recommend(draft, data, lane_records=None, *, curve="linear"):
+def recommend(draft, data, lane_records=None, *, curve="linear", limit=3):
     excluded = set(draft.allies + draft.enemies + draft.bans)
     if len(draft.allies) == 5 or draft.target_role in draft.ally_positions:
         picks = []
@@ -76,6 +76,6 @@ def recommend(draft, data, lane_records=None, *, curve="linear"):
             for hero in candidates:
                 name = hero["hero"]
                 matchup_results[name]["mechanics"] = mechanics.evaluate(name, draft.allies, draft.enemies)
-        picks = score_candidates(candidates, meta_results, matchup_results, n, curve)
+        picks = score_candidates(candidates, meta_results, matchup_results, n, curve, limit)
     return DraftRecommendations(rules_version=mechanics.KNOWLEDGE["version"], patch=data["patch"], data_version=data["data_version"],
                                 method=draft.method, recommendations=picks)

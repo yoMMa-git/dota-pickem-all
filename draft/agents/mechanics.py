@@ -5,8 +5,8 @@ from pathlib import Path
 from draft.results import Signal
 
 DATA = Path(__file__).resolve().parents[2] / "data"
-CATALOG = json.loads((DATA / "catalog-7.42a.json").read_text())
-KNOWLEDGE = json.loads((DATA / "mechanics-7.42a.json").read_text())
+CATALOG = json.loads((DATA / "catalog-7.42a.json").read_text(encoding="utf-8"))
+KNOWLEDGE = json.loads((DATA / "mechanics-7.42a.json").read_text(encoding="utf-8"))
 SOURCE = "OpenDota / " + KNOWLEDGE["version"]
 
 

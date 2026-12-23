@@ -15,6 +15,7 @@ let active = 'allies';
 let activeRole = 'carry';
 let generation = 0;
 let loading = false;
+let pendingAnalysis;
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -33,6 +34,12 @@ function portrait(id) {
 
 function invalidate() {
   generation++;
+  if (pendingAnalysis) {
+    pendingAnalysis.abort();
+    pendingAnalysis = null;
+    loading = false;
+    byId('analyze').disabled = false;
+  }
   byId('results').hidden = true;
   byId('status').textContent = '';
 }
@@ -171,11 +178,46 @@ function renderLanes(data) {
   }
 }
 
+function renderDecision(data) {
+  const panel = byId('decision-body');
+  panel.replaceChildren();
+  const names = {rules:'Локальные правила', single_agent:'Один агент', multi_agent:'Многоагентный анализ'};
+  const types = {PROPOSAL:'Предложение', OBJECTION:'Возражение', REVISION:'Пересмотр', DECISION:'Решение'};
+  const reasons = {model_not_configured:'Модель не настроена', total_budget_exceeded:'Истекло время анализа',
+    provider_unavailable:'Провайдер недоступен', model_unavailable:'Модель отсутствует у провайдера',
+    no_specialist_proposals:'Нет принятых предложений специалистов', provider_timeout:'Истекло время ответа модели'};
+  panel.append(node('p', names[data.actual_mode] + ' · ' + (data.duration_ms / 1000).toFixed(2) + ' с' +
+    (data.tokens == null ? '' : ' · токены: ' + data.tokens)));
+  if (data.fallback_reason) panel.append(node('p', 'Причина резервного режима: ' + (reasons[data.fallback_reason] || data.fallback_reason)));
+  function section(title, rows) {
+    if (!rows.length) return;
+    const list = node('ul');
+    for (const row of rows) list.append(node('li', row));
+    panel.append(node('h3', title), list);
+  }
+  section('Исходный рейтинг → итоговое место', data.initial_ranking.map(p => {
+    const rank = data.final_top3.indexOf(p.hero) + 1;
+    return catalog[p.hero].name + ' · ' + p.rank + ' → ' + (rank || 'вне топа');
+  }));
+  section('Участники', data.agents.map(a => a.agent + ' · ' + a.status + (a.reason ? ' · ' + a.reason : '')));
+  section('Обращения к модели', data.model_calls.map(c => c.agent + ' · ' + c.endpoint + ' · ' + c.status));
+  section('Вызовы инструментов', data.tool_calls.map(c => c.agent + ' → ' + c.tool + ' · ' + c.facts.join(', ')));
+  section('Факты', Object.values(data.facts).map(f => f.id + ' · ' + catalog[f.hero].name + ' · ' + f.text + ' · ' + f.source +
+    (f.sample == null ? '' : ' · выборка ' + f.sample)));
+  section('Обсуждение и решение', data.messages.filter(m => types[m.type]).map(m =>
+    m.id + ' · ' + types[m.type] + ' · ' + m.sender + ' → ' + m.recipient + ' · ' + catalog[m.hero].name +
+    (m.target ? ' · к ' + m.target : '') + ' · ' + m.facts.join(', ')));
+  const review = data.reviews.find(r => r.agent === 'Финальный агент');
+  if (review) section('Итоговые объяснения', review.explanations.length ?
+    review.explanations.map(e => catalog[e.hero].name + ' · ' + e.text) : review.findings);
+}
+
 function showResults(data) {
+  renderDecision(data);
   renderLanes(data);
   const cards = byId('cards');
   cards.replaceChildren();
-  byId('version').textContent = data.data_version + ' · Правила ' + data.rules_version;
+  byId('version').textContent = data.actual_mode + ' · ' + data.data_version + ' · Правила ' + data.rules_version;
   for (const pick of data.recommendations) {
     const card = node('article');
     const image = portrait(pick.hero);
@@ -235,14 +277,15 @@ function showResults(data) {
 
 async function analyze() {
   if (loading) return;
+  invalidate();
+  pendingAnalysis = new AbortController();
   loading = true;
   byId('analyze').disabled = true;
-  invalidate();
   const request = generation;
   byId('status').textContent = 'Идёт анализ драфта…';
   try {
-    const response = await fetch('/analysis', {method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({patch: '7.42a', target_role: byId('role').value, allies: Object.values(positions.allies), enemies: Object.values(positions.enemies), bans: [...bans], ally_positions: positions.allies, enemy_positions: positions.enemies})});
+    const response = await fetch('/analysis', {method: 'POST', signal: pendingAnalysis.signal, headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({patch: '7.42a', analysis_mode: byId('analysis-mode').value, target_role: byId('role').value, allies: Object.values(positions.allies), enemies: Object.values(positions.enemies), bans: [...bans], ally_positions: positions.allies, enemy_positions: positions.enemies})});
     if (!response.ok) throw Error('Не удалось разобрать драфт. Повторите запрос.');
     const data = await response.json();
     if (request !== generation) return;
@@ -251,8 +294,11 @@ async function analyze() {
   } catch (error) {
     if (request === generation) byId('status').textContent = error.message;
   } finally {
-    loading = false;
-    byId('analyze').disabled = false;
+    if (request === generation) {
+      pendingAnalysis = null;
+      loading = false;
+      byId('analyze').disabled = false;
+    }
   }
 }
 
@@ -271,6 +317,7 @@ async function start() {
   }
   byId('search').oninput = renderGallery;
   byId('attribute').onchange = renderGallery;
+  byId('analysis-mode').onchange = invalidate;
   byId('role').onchange = () => { invalidate(); selectSlot('allies', byId('role').value); };
   byId('analyze').onclick = analyze;
   byId('clear').onclick = () => {

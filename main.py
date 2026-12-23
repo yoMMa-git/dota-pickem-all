@@ -1,19 +1,24 @@
+import base64
 import hashlib
 import json
+import os
+import secrets
 from pathlib import Path
 from typing import Literal
 
 from fastapi.staticfiles import StaticFiles
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
-from draft.agents import items, lanes
+from draft.agents import lanes
+from draft.coordination.coordinator import AgentCoordinator
+from draft.llm.client import LLMClient, configuration
 from draft.orchestrator import recommend
 from draft.results import DraftRecommendations
 
 
 data_dir = Path(__file__).parent / "data"
-snapshot = json.loads((data_dir / "7.42a.json").read_text())
+snapshot = json.loads((data_dir / "7.42a.json").read_text(encoding="utf-8"))
 # The ranking and final card share one snapshot identity across all agent inputs.
 digest = hashlib.sha256(snapshot["data_version"].encode())
 for part in ("lanes", "mechanics", "catalog", "purchases"):
@@ -21,11 +26,23 @@ for part in ("lanes", "mechanics", "catalog", "purchases"):
 snapshot["data_version"] = f'7.42a-{digest.hexdigest()[:12]}'
 hero_names = {h["hero"] for h in snapshot["heroes"]}
 app = FastAPI(title="Dota Pick’em All")
+app.state.llm = LLMClient(configuration())
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 
 
+@app.middleware("http")
+async def test_access(request: Request, call_next):
+    password = os.environ.get("TEST_ACCESS_PASSWORD")
+    if password and request.url.path != "/health":
+        scheme, _, value = request.headers.get("authorization", "").partition(" ")
+        expected = base64.b64encode(("tester:" + password).encode())
+        if scheme.lower() != "basic" or not secrets.compare_digest(value.encode(), expected):
+            return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="Draft"'})
+    return await call_next(request)
+
+
 Role = Literal["carry", "mid", "offlane", "soft_support", "hard_support"]
-lane_data = json.loads((Path(__file__).parent / "data/lanes-7.42a.json").read_text())
+lane_data = json.loads((Path(__file__).parent / "data/lanes-7.42a.json").read_text(encoding="utf-8"))
 
 
 class DraftContext(BaseModel):
@@ -37,6 +54,7 @@ class DraftContext(BaseModel):
     enemies: list[str] = Field(max_length=5)
     bans: list[str]
     method: Literal["draft_score", "win_rate"] = "draft_score"
+    analysis_mode: Literal["auto", "rules", "single_agent", "multi_agent"] = "auto"
     target_role: Role
     ally_positions: dict[Role, str] = Field(default_factory=dict)
     enemy_positions: dict[Role, str] = Field(default_factory=dict)
@@ -72,12 +90,15 @@ async def recommendations(draft: DraftContext) -> DraftRecommendations:
 
 @app.post("/analysis")
 async def analysis(draft: DraftContext):
-    from draft.review import analyze
-    ranking = recommend(draft, snapshot, lane_data["pairs"])
-    builds = {p.hero: items.build(p.hero, draft) for p in ranking.recommendations} if draft.method == "draft_score" else {}
-    reviews = await analyze(draft, ranking, builds) if builds else []
-    return {**ranking.model_dump(), "reviews": reviews, "builds": builds, "lanes": lanes.report(draft, lane_data["pairs"]),
-            "lane_week": lane_data["week"]}
+    coordinator = AgentCoordinator(app.state.llm, draft, snapshot, lane_data["pairs"])
+    result = await coordinator.run()
+    return {**result, "lanes": lanes.report(draft, lane_data["pairs"]), "lane_week": lane_data["week"]}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "patch": snapshot["patch"], "heroes": len(hero_names),
+            "data_version": snapshot["data_version"], "model_configured": app.state.llm.config.enabled}
 
 
 @app.get("/heroes")

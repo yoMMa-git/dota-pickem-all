@@ -1,0 +1,13 @@
+**
+!Dockerfile
+!requirements.txt
+!main.py
+!ui.html
+!draft/
+!draft/**/*.py
+!draft/**/
+!static/
+!static/**
+!data/
+!data/*.json
+**/__pycache__/

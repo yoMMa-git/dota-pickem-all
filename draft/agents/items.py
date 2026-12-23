@@ -11,7 +11,7 @@ STAGES = {"start": "Старт", "boots": "Обувь", "core": "Основны�
 
 @lru_cache(maxsize=1)
 def purchase_snapshot():
-    return json.loads((DATA / "purchases-7.42a.json").read_text())
+    return json.loads((DATA / "purchases-7.42a.json").read_text(encoding="utf-8"))
 
 
 def build(hero, draft):

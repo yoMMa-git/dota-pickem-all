@@ -1,7 +1,7 @@
 """Two independent tool-using reviewers over evidence from a single draft."""
 import json
-import os
-from pathlib import Path
+from draft.coordination.models import DraftMemory
+from draft.llm.client import LLMClient, Settings, settings
 
 import httpx
 from pydantic import BaseModel, Field
@@ -24,24 +24,15 @@ class Review(BaseModel):
     explanations: list[Explanation] = Field(default_factory=list)
 
 
-def settings():
-    values = {}
-    root = Path(__file__).resolve().parents[1]
-    for path in (root / ".env", root / "env"):
-        if path.is_file():
-            for line in path.read_text().splitlines():
-                key, _, value = line.strip().removeprefix("export ").partition("=")
-                if key.strip() in {"LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"}:
-                    values[key.strip()] = value.strip().strip("\"'")
-    return {**values, **os.environ}
-
-
 async def review_agent(client, cfg, agent, tools, context):
     fallback = [fact for facts in tools.values() for fact in facts]
     final = agent == "Финальный агент"
     calls = []
     mode = "rules"
     if cfg.get("LLM_MODEL") and cfg.get("LLM_BASE_URL"):
+        runtime = LLMClient(Settings(base_url=cfg["LLM_BASE_URL"], model=cfg["LLM_MODEL"],
+                                     api_key=cfg.get("LLM_API_KEY", "")))
+        memory = DraftMemory()
         mode = "rules_after_model_error"
         instruction = (
             'Для каждого финалиста дай краткий вывод по-русски: основание пика, риск и покупка '
@@ -59,12 +50,10 @@ async def review_agent(client, cfg, agent, tools, context):
         evidence = {}
         try:
             for step in range(4):
-                res = await client.post(cfg["LLM_BASE_URL"].rstrip("/") + "/chat/completions",
-                    headers={"Authorization": "Bearer " + cfg.get("LLM_API_KEY", "")},
-                    json={"model": cfg["LLM_MODEL"], "messages": messages, "tools": schema,
-                          "tool_choice": "none" if step == 3 else "auto"})
-                res.raise_for_status()
-                msg = res.json()["choices"][0]["message"]
+                payload = {"model": cfg["LLM_MODEL"], "messages": messages, "tools": schema,
+                           "tool_choice": "none" if step == 3 else "auto"}
+                body = await runtime.request(client, memory, agent, "chat/completions", payload)
+                msg = body["choices"][0]["message"]
                 messages.append(msg)
                 if not msg.get("tool_calls"):
                     ids = json.loads(msg["content"])
@@ -85,6 +74,8 @@ async def review_agent(client, cfg, agent, tools, context):
                     break
                 for call in msg["tool_calls"]:
                     name = call["function"]["name"]
+                    if name not in tools or json.loads(call["function"].get("arguments", "{}")) != {}:
+                        raise ValueError("invalid_tool_call")
                     facts = {f"{name}_{i}": fact for i, fact in enumerate(tools[name])}
                     calls.append(name)
                     evidence.update(facts)
@@ -95,7 +86,7 @@ async def review_agent(client, cfg, agent, tools, context):
     return Review(agent=agent, mode=mode, calls=calls, findings=fallback)
 
 
-async def analyze(draft, ranking, builds):
+async def analyze(draft, ranking, builds, *, local_only=False):
     picks = ranking.recommendations
     if not picks:
         return []
@@ -107,6 +98,10 @@ async def analyze(draft, ranking, builds):
                 f"{pick.hero} · {part.source} · вес {part.weight:.1%}, оценка {part.value:.3f} · {fact}" for fact in part.evidence)
         items.extend(facts(pick.hero, builds[pick.hero]))
     context = {"draft": draft.model_dump(), "finalists": [p.hero for p in picks]}
+    if local_only:
+        return [Review(agent="Советник по предметам", mode="rules", calls=[], findings=items),
+                Review(agent="Финальный агент", mode="rules", calls=[],
+                       findings=[f for values in evidence.values() for f in values] + items)]
     cfg = settings()
     async with httpx.AsyncClient(timeout=15) as client:
         item_review = await review_agent(client, cfg, "Советник по предметам",
