@@ -1,0 +1,59 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Экспертная оценка драфта</title>
+<style>
+*{box-sizing:border-box}body{max-width:900px;margin:auto;padding:2rem;font:17px/1.5 system-ui;background:#12171c;color:#f7f4ed}
+h1,h2{line-height:1.15}h2,summary{color:#ffbf62}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+input,select,button{display:block;width:100%;padding:10px;font:inherit;border:1px solid #536274;color:inherit;background:#1f2933;border-radius:6px}
+button,summary{cursor:pointer}nav{display:flex;gap:12px;position:sticky;bottom:0;padding:16px 0;background:#12171c}button:last-child{background:#ffbf62;color:#171c20}button:disabled{opacity:.5}details{margin:1rem 0}small{color:#a7bacb}
+</style>
+<h1>Оценка рекомендации</h1>
+<p>Оцените тройку героев с учётом позиции и известных составов. 1 означает явную ошибку, 3 — приемлемый выбор с оговорками, 5 — убедительный выбор. Для неприменимых критериев выберите «Н/П».</p>
+<small>Оценки остаются в браузере. Скачайте CSV до закрытия страницы и передайте только этот файл организатору.</small>
+<h2 id="count"></h2><div id="draft"></div><h2 id="picks"></h2><div id="facts"></div>
+<form></form>
+<p>Если проверяли утверждения по источникам, укажите, сколько проверили и сколько из них подтверждено. При отсутствии проверки оставьте поля пустыми.</p>
+<nav><button id="prev">Назад</button><button id="next">Далее</button><button id="save">Скачать CSV</button></nav>
+<script>
+const data=/*DATA*/;
+const fields={role:'Позиция',synergy:'Синергия',counter:'Ответ сопернику',strategy:'Польза составу',explanation:'Объяснение',items:'Покупки',checked:'Проверено',supported:'Подтверждено'};
+const $=s=>document.querySelector(s), form=$('form');
+const make=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
+let i=0;
+for(const [k,v] of Object.entries(fields)){
+ const label=make('label',v), numeric=['checked','supported'].includes(k);
+ const el=document.createElement(numeric?'input':'select');
+ el.name=k;
+ if(numeric){el.type='number';el.min=0;el.step=1}
+ else for(const val of ['','1','2','3','4','5','Н/П'])el.add(new Option(val||'Без оценки',val));
+ label.append(el);form.append(label);
+}
+function display(){
+ const row=data[i],d=row.draft;
+ $('#count').textContent='Пример '+(i+1)+' из '+data.length;
+ const side=(a,p)=>a.map(h=>h+' '+(Object.keys(p).find(r=>p[r]===h)||'')).join(', ')||'—';
+ $('#draft').replaceChildren(make('p','Позиция — '+d.target_role),make('p','Союзники — '+side(d.allies,d.ally_positions)),make('p','Соперники — '+side(d.enemies,d.enemy_positions)),make('p','Баны — '+d.bans.join(', ')));
+ $('#picks').textContent=row.picks.split(' ').join('  ·  ');
+ $('#facts').replaceChildren();
+ for(const [h,groups] of Object.entries(row.facts||{})){
+  const detail=document.createElement('details');detail.append(make('summary',h));
+  for(const text of new Set(Object.values(groups).flat()))detail.append(make('p',text));
+  $('#facts').append(detail)
+ }
+ for(const el of form.elements)el.value=row[el.name]||'';
+ $('#prev').disabled=!i;$('#next').disabled=i===data.length-1;
+}
+function record(){
+ if(!form.reportValidity())return false;
+ const a=Object.fromEntries(new FormData(form));
+ if(Boolean(a.checked)!==Boolean(a.supported)||Number(a.supported)>Number(a.checked)){alert('Проверьте оба счётчика утверждений');return false}
+ Object.assign(data[i],a);return true;
+}
+for(const [id,delta] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{if(record()){i+=delta;display();scrollTo(0,0)}};
+$('#save').onclick=()=>{
+ if(!record())return;
+ const keys=['id','case',...Object.keys(fields)];
+ const text=[keys.join(','),...data.map(row=>keys.map(k=>row[k]||'').join(','))].join('\n');
+ const link=document.createElement('a');link.download='expert.csv';link.href=URL.createObjectURL(new Blob([text],{type:'text/csv'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+form.onsubmit=e=>e.preventDefault();display()
+</script></html>

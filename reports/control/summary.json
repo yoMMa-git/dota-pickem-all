@@ -1,0 +1,109 @@
+{
+  "version": "7.42a-5e15d6147777",
+  "prompt_version": "be6499599471",
+  "model": null,
+  "temperature": 0,
+  "config": {
+    "model": "",
+    "candidates": 10,
+    "proposals": 3,
+    "revisions": 1,
+    "finalists": 3,
+    "calls": 4,
+    "seconds": 45,
+    "parallel": 4
+  },
+  "dev_hits": {
+    "3": 0,
+    "10": 10,
+    "20": 14,
+    "127": 34
+  },
+  "groups": {
+    "win_rate  success": {
+      "p50": 2.784,
+      "p95": 21.335,
+      "mean_ci95": [
+        2.62586,
+        5.93168
+      ],
+      "n": 50,
+      "hit3": 1,
+      "recall10": 2,
+      "shortlist": 18,
+      "revised": 0,
+      "tokens": 0,
+      "fallback_rate": 0.0,
+      "valid": 50,
+      "changed": 0
+    },
+    "win_rate_matchups  success": {
+      "p50": 3.069,
+      "p95": 5.976,
+      "mean_ci95": [
+        2.73944,
+        5.15434
+      ],
+      "n": 50,
+      "hit3": 1,
+      "recall10": 4,
+      "shortlist": 18,
+      "revised": 0,
+      "tokens": 0,
+      "fallback_rate": 0.0,
+      "valid": 50,
+      "changed": 0
+    },
+    "draft_score  success": {
+      "p50": 5.3,
+      "p95": 26.53,
+      "mean_ci95": [
+        5.0558,
+        8.5102
+      ],
+      "n": 50,
+      "hit3": 5,
+      "recall10": 18,
+      "shortlist": 18,
+      "revised": 0,
+      "tokens": 0,
+      "fallback_rate": 0.0,
+      "valid": 50,
+      "changed": 0
+    },
+    "single_agent  fallback": {
+      "p50": 6.65,
+      "p95": 21.91,
+      "mean_ci95": [
+        5.8036,
+        10.486
+      ],
+      "n": 50,
+      "hit3": 5,
+      "recall10": 18,
+      "shortlist": 18,
+      "revised": 0,
+      "tokens": 0,
+      "fallback_rate": 1.0,
+      "valid": 50,
+      "changed": 0
+    },
+    "multi_agent  fallback": {
+      "p50": 6.2,
+      "p95": 10.28,
+      "mean_ci95": [
+        5.1188,
+        7.8814
+      ],
+      "n": 50,
+      "hit3": 5,
+      "recall10": 18,
+      "shortlist": 18,
+      "revised": 0,
+      "tokens": 0,
+      "fallback_rate": 1.0,
+      "valid": 50,
+      "changed": 0
+    }
+  }
+}

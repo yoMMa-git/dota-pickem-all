@@ -288,3 +288,44 @@ def test_analysis_api():
             assert invalid.status_code == 422
 
     asyncio.run(request())
+
+
+def test_explains_replacement_and_evidence_coverage():
+    result = run()
+    rejected = result["rejected"][0]
+    assert rejected["hero"] == result["preliminary"][2].hero
+    assert rejected["objections"]
+    assert rejected["selected"] == result["recommendations"][2]["hero"]
+    assert rejected["reason"] == result["rationale"][rejected["selected"]]["reason"]
+    for agent in result["agents"]:
+        if agent.candidates:
+            assert 0 < agent.confidence <= 1
+        else:
+            assert agent.confidence is None
+
+
+def test_compact_options_and_retry():
+    attempts = []
+
+    def handler(req):
+        body = json.loads(req.content)
+        ctx = json.loads(body["messages"][1]["content"])
+        allowed = body["response_format"]["json_schema"]["schema"]["items"]["enum"]
+        refs = {}
+        for opt in allowed:
+            hero, ref = ctx["options"][opt]
+            refs.setdefault(hero, opt)
+            assert ctx["facts"][ref][0] == hero
+        attempts.append(allowed)
+        rows = list(refs.values())[:3] if len(attempts) > 1 else [allowed[0]] * 3
+        return httpx.Response(
+            200, json={"choices": [{"message": {"content": json.dumps(rows)}}]}
+        )
+
+    r = run(
+        handler,
+        config=cfg.model_copy(update={"model": "qwen2.5:3b"}),
+        d=draft.model_copy(update={"analysis_mode": "single_agent"}),
+    )
+    assert r["actual_mode"] == "single_agent"
+    assert len(attempts) == 2

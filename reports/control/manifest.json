@@ -1,0 +1,17 @@
+{
+  "data": "7.42a-5e15d6147777",
+  "control": true,
+  "model": "",
+  "temperature": 0,
+  "config": {
+    "model": "",
+    "candidates": 10,
+    "proposals": 3,
+    "revisions": 1,
+    "finalists": 3,
+    "calls": 4,
+    "seconds": 45,
+    "parallel": 4
+  },
+  "fingerprint": "78080cdbef07fd97e50c661a627e203eacb7e61f1e14c31e9cd24ddf689913f3"
+}

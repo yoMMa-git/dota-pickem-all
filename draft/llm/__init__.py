@@ -33,8 +33,34 @@ class LLMClient:
                 tools=schemas,
                 tool_choice="none" if step == self.cfg.calls - 1 else "auto",
             )
-            if self.cfg.model.startswith("muse-glimmer"):
+            if self.cfg.model.startswith(("muse-glimmer", "draft-study-742a")):
                 body["reasoning_effort"] = "none"
+            if self.cfg.model == "qwen2.5:3b":
+                # Ограничиваем ответ маленькой модели опубликованными вариантами.
+                options = context.get("options", {})
+                if not options:
+                    return []
+                exact = trace.agent in (
+                    "SingleAgent",
+                    "ArbiterAgent",
+                    "ItemAgent",
+                    "ExplanationAgent",
+                )
+                limit = context["limit"]
+                body["response_format"] = {
+                    "type": "json_schema",
+                    "json_schema": {
+                        "name": "choices",
+                        "strict": True,
+                        "schema": {
+                            "type": "array",
+                            "items": {"type": "string", "enum": list(options)},
+                            "minItems": limit if exact else 0,
+                            "maxItems": limit,
+                        },
+                    },
+                }
+                body["max_tokens"] = 120
             async with self.limit:
                 trace.requests += 1
                 response = await self.http.post(
@@ -46,9 +72,23 @@ class LLMClient:
                 trace.tokens = (trace.tokens or 0) + data["usage"]["total_tokens"]
             msg = data["choices"][0]["message"]
             if not msg.get("tool_calls"):
-                return json.loads(
+                rows = json.loads(
                     msg["content"].strip().removeprefix("```json").removesuffix("```")
                 )
+                if self.cfg.model == "qwen2.5:3b" and isinstance(rows, list):
+                    heroes = [options[key][0] for key in rows]
+                    if len(heroes) != len(set(heroes)) and step + 1 < self.cfg.calls:
+                        messages.append(
+                            dict(role="assistant", content=json.dumps(rows))
+                        )
+                        messages.append(
+                            dict(
+                                role="user",
+                                content="Герои повторяются. Верни список с разными героями.",
+                            )
+                        )
+                        continue
+                return rows
             messages.append(
                 dict(role="assistant", content=None, tool_calls=msg["tool_calls"])
             )

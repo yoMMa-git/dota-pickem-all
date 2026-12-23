@@ -55,7 +55,7 @@ class PanelAgent(BaseAgent):
         trace = AgentTrace(agent=name)
         instruction, fields = ROLES[name]
         allowed = fields.split()
-        if name not in SPECIALISTS or revision:
+        if (name not in SPECIALISTS and name != "ItemAgent") or revision:
             allowed.append("messages")
         heroes = memory.decision or list(registry.picks)
         visible = {}
@@ -99,6 +99,50 @@ class PanelAgent(BaseAgent):
                 prompt += (
                     " Пересмотри предложение с учётом адресованных тебе возражений."
                 )
+            options = {}
+            if client.cfg.model == "qwen2.5:3b":
+                if name == "CriticAgent":
+                    for msg in memory.messages:
+                        for f in visible.values():
+                            if msg.kind != "PROPOSAL" or f.hero != msg.choice.hero:
+                                continue
+                            if "Риск" in f.text or (
+                                f.tool
+                                in {
+                                    "get_counter_stats",
+                                    "get_synergies",
+                                    "get_lane_matchup",
+                                }
+                                and f.value is not None
+                                and f.value < 0.5
+                            ):
+                                options[msg.id + "-" + f.id] = [
+                                    f.hero,
+                                    f.id,
+                                    msg.sender,
+                                ]
+                    prompt = "Ты CriticAgent. Из options выбери ID одного обоснованного возражения к предложению или верни []. Ответ — массив строк. Значения — герой, факт, автор."
+                else:
+                    options = {
+                        f.hero + "/" + ref: [f.hero, ref]
+                        for ref, f in visible.items()
+                        if not (
+                            name == "SynergyAgent"
+                            and f.value is not None
+                            and f.value <= 0.5
+                        )
+                    }
+                    prompt = prompt.replace(
+                        'Верни плоский JSON-массив строк ID фактов, например ["f1","f3"]. Один факт на героя. Имена героев не выводи.',
+                        "Выбери ключи options в формате герой/факт. Каждый герой может встречаться лишь один раз.",
+                    )
+                    if revision:
+                        prompt += " Если возражение подтверждено, замени спорного героя другим кандидатом."
+                    if name == "ArbiterAgent":
+                        prompt += " При наличии REVISION учитывай обновлённое предложение вместо исходного."
+                context.update(
+                    options=options, limit=1 if name == "CriticAgent" else self.limit
+                )
             rows = (
                 await client.ask(
                     prompt, context, registry.schemas(allowed), invoke, trace
@@ -108,6 +152,8 @@ class PanelAgent(BaseAgent):
             )
             if not isinstance(rows, list) or len(rows) > self.limit:
                 raise ValueError
+            if options:
+                rows = [options[ref] for ref in rows]
             choices = []
             for row in rows:
                 if isinstance(row, str) and name != "CriticAgent":
@@ -141,7 +187,23 @@ class PanelAgent(BaseAgent):
                     raise ValueError
                 choices.sort(key=lambda c: heroes.index(c.hero))
             texts = [visible[c.references[0]].text for c in choices]
+            # Покрытие данных для выбранных героев, со сглаживанием малых выборок.
+            support = []
+            for choice in choices:
+                f = visible[choice.references[0]]
+                coverage = len(
+                    {
+                        v.tool
+                        for v in visible.values()
+                        if v.hero == choice.hero and TOOLS[v.tool] in fields.split()
+                    }
+                ) / len(fields.split())
+                support.append(
+                    coverage
+                    * (f.sample / (f.sample + 50) if f.sample is not None else 1)
+                )
             return AgentResult(
+                confidence=round(sum(support) / len(support), 3) if support else None,
                 agent=name,
                 status="ok" if choices or name == "CriticAgent" else "unknown",
                 candidates=choices,

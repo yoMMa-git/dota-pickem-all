@@ -144,7 +144,37 @@ async def process(draft, data, records, cfg=None, disabled="", transport=None):
                 for o in builds[pick.hero]["alternatives"][:2]
             ],
         )
+    alternatives = []
+    if memory.decision:
+        for p in initial:
+            proposals = [
+                m
+                for m in memory.messages
+                if m.choice.hero == p.hero and m.kind in {"PROPOSAL", "REVISION"}
+            ]
+            if p.hero in positions or (p.rank > len(picks) and not proposals):
+                continue
+            objections = [
+                memory.facts[m.choice.references[0]].text
+                for m in memory.messages
+                if m.kind == "OBJECTION" and m.choice.hero == p.hero
+            ]
+            replacement = next(
+                (x for x in picks if registry.picks[x.hero].rank > len(picks)),
+                picks[-1],
+            )
+            alternatives.append(
+                dict(
+                    hero=p.hero,
+                    rank=p.rank,
+                    proposed_by=list(dict.fromkeys(m.sender for m in proposals)),
+                    objections=objections,
+                    selected=replacement.hero,
+                    reason=rationale[replacement.hero]["reason"],
+                )
+            )
     return dict(
+        rejected=alternatives,
         rationale=rationale,
         **ranking.model_dump(),
         reviews=reviews,

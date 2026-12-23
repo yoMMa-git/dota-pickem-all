@@ -1,0 +1,902 @@
+[
+ {
+  "allies": {
+   "carry": "drow_ranger",
+   "hard_support": "lion",
+   "mid": "arc_warden",
+   "offlane": "omniknight",
+   "soft_support": "venomancer"
+  },
+  "enemies": {
+   "carry": "clinkz",
+   "hard_support": "earthshaker",
+   "mid": "viper",
+   "offlane": "legion_commander",
+   "soft_support": "bounty_hunter"
+  },
+  "match": 9130499997,
+  "start": 1796831993
+ },
+ {
+  "allies": {
+   "carry": "spectre",
+   "hard_support": "antimage",
+   "mid": "clinkz",
+   "offlane": "abaddon",
+   "soft_support": "mirana"
+  },
+  "enemies": {
+   "carry": "juggernaut",
+   "hard_support": "crystal_maiden",
+   "mid": "zuus",
+   "offlane": "legion_commander",
+   "soft_support": "shadow_demon"
+  },
+  "match": 9130499996,
+  "start": 1796831988
+ },
+ {
+  "allies": {
+   "carry": "luna",
+   "hard_support": "crystal_maiden",
+   "mid": "snapfire",
+   "offlane": "axe",
+   "soft_support": "pudge"
+  },
+  "enemies": {
+   "carry": "skeleton_king",
+   "hard_support": "wisp",
+   "mid": "tinker",
+   "offlane": "dragon_knight",
+   "soft_support": "ancient_apparition"
+  },
+  "match": 9130499981,
+  "start": 1796832001
+ },
+ {
+  "allies": {
+   "carry": "juggernaut",
+   "hard_support": "lion",
+   "mid": "leshrac",
+   "offlane": "enigma",
+   "soft_support": "spirit_breaker"
+  },
+  "enemies": {
+   "carry": "windrunner",
+   "hard_support": "jakiro",
+   "mid": "huskar",
+   "offlane": "mars",
+   "soft_support": "rubick"
+  },
+  "match": 9130499964,
+  "start": 1796831997
+ },
+ {
+  "allies": {
+   "carry": "weaver",
+   "hard_support": "lion",
+   "mid": "viper",
+   "offlane": "earthshaker",
+   "soft_support": "windrunner"
+  },
+  "enemies": {
+   "carry": "nevermore",
+   "hard_support": "venomancer",
+   "mid": "void_spirit",
+   "offlane": "ogre_magi",
+   "soft_support": "skywrath_mage"
+  },
+  "match": 9130499959,
+  "start": 1796831996
+ },
+ {
+  "allies": {
+   "carry": "spectre",
+   "hard_support": "shadow_demon",
+   "mid": "dragon_knight",
+   "offlane": "axe",
+   "soft_support": "magnataur"
+  },
+  "enemies": {
+   "carry": "phantom_lancer",
+   "hard_support": "ancient_apparition",
+   "mid": "queenofpain",
+   "offlane": "earthshaker",
+   "soft_support": "windrunner"
+  },
+  "match": 9130499958,
+  "start": 1796831996
+ },
+ {
+  "allies": {
+   "carry": "life_stealer",
+   "hard_support": "jakiro",
+   "mid": "primal_beast",
+   "offlane": "mars",
+   "soft_support": "skywrath_mage"
+  },
+  "enemies": {
+   "carry": "sven",
+   "hard_support": "ogre_magi",
+   "mid": "earthshaker",
+   "offlane": "dawnbreaker",
+   "soft_support": "rubick"
+  },
+  "match": 9130499957,
+  "start": 1796831994
+ },
+ {
+  "allies": {
+   "carry": "dragon_knight",
+   "hard_support": "earthshaker",
+   "mid": "sniper",
+   "offlane": "slardar",
+   "soft_support": "spirit_breaker"
+  },
+  "enemies": {
+   "carry": "kez",
+   "hard_support": "magnataur",
+   "mid": "riki",
+   "offlane": "necrolyte",
+   "soft_support": "enigma"
+  },
+  "match": 9130499955,
+  "start": 1796831991
+ },
+ {
+  "allies": {
+   "carry": "drow_ranger",
+   "hard_support": "witch_doctor",
+   "mid": "kunkka",
+   "offlane": "magnataur",
+   "soft_support": "grimstroke"
+  },
+  "enemies": {
+   "carry": "ursa",
+   "hard_support": "lion",
+   "mid": "earthshaker",
+   "offlane": "bristleback",
+   "soft_support": "windrunner"
+  },
+  "match": 9130499954,
+  "start": 1796831986
+ },
+ {
+  "allies": {
+   "carry": "drow_ranger",
+   "hard_support": "winter_wyvern",
+   "mid": "earthshaker",
+   "offlane": "legion_commander",
+   "soft_support": "spirit_breaker"
+  },
+  "enemies": {
+   "carry": "life_stealer",
+   "hard_support": "lion",
+   "mid": "monkey_king",
+   "offlane": "magnataur",
+   "soft_support": "largo"
+  },
+  "match": 9130499947,
+  "start": 1796831999
+ },
+ {
+  "allies": {
+   "carry": "life_stealer",
+   "hard_support": "ancient_apparition",
+   "mid": "nevermore",
+   "offlane": "axe",
+   "soft_support": "nyx_assassin"
+  },
+  "enemies": {
+   "carry": "weaver",
+   "hard_support": "ringmaster",
+   "mid": "tinker",
+   "offlane": "slardar",
+   "soft_support": "invoker"
+  },
+  "match": 9130499938,
+  "start": 1796831998
+ },
+ {
+  "allies": {
+   "carry": "phantom_lancer",
+   "hard_support": "slark",
+   "mid": "queenofpain",
+   "offlane": "axe",
+   "soft_support": "snapfire"
+  },
+  "enemies": {
+   "carry": "abaddon",
+   "hard_support": "dazzle",
+   "mid": "skywrath_mage",
+   "offlane": "tidehunter",
+   "soft_support": "witch_doctor"
+  },
+  "match": 9130499934,
+  "start": 1796831996
+ },
+ {
+  "allies": {
+   "carry": "medusa",
+   "hard_support": "magnataur",
+   "mid": "clinkz",
+   "offlane": "dawnbreaker",
+   "soft_support": "sniper"
+  },
+  "enemies": {
+   "carry": "spectre",
+   "hard_support": "lich",
+   "mid": "void_spirit",
+   "offlane": "axe",
+   "soft_support": "ringmaster"
+  },
+  "match": 9130499933,
+  "start": 1796831994
+ },
+ {
+  "allies": {
+   "carry": "monkey_king",
+   "hard_support": "hoodwink",
+   "mid": "marci",
+   "offlane": "earthshaker",
+   "soft_support": "zuus"
+  },
+  "enemies": {
+   "carry": "antimage",
+   "hard_support": "shadow_shaman",
+   "mid": "nevermore",
+   "offlane": "legion_commander",
+   "soft_support": "shadow_demon"
+  },
+  "match": 9130499931,
+  "start": 1796831992
+ },
+ {
+  "allies": {
+   "carry": "templar_assassin",
+   "hard_support": "venomancer",
+   "mid": "sniper",
+   "offlane": "night_stalker",
+   "soft_support": "gyrocopter"
+  },
+  "enemies": {
+   "carry": "ursa",
+   "hard_support": "silencer",
+   "mid": "riki",
+   "offlane": "tidehunter",
+   "soft_support": "snapfire"
+  },
+  "match": 9130499929,
+  "start": 1796831992
+ },
+ {
+  "allies": {
+   "carry": "faceless_void",
+   "hard_support": "witch_doctor",
+   "mid": "ember_spirit",
+   "offlane": "legion_commander",
+   "soft_support": "dark_willow"
+  },
+  "enemies": {
+   "carry": "sniper",
+   "hard_support": "magnataur",
+   "mid": "void_spirit",
+   "offlane": "sand_king",
+   "soft_support": "rubick"
+  },
+  "match": 9130499928,
+  "start": 1796831992
+ },
+ {
+  "allies": {
+   "carry": "phantom_assassin",
+   "hard_support": "winter_wyvern",
+   "mid": "riki",
+   "offlane": "pangolier",
+   "soft_support": "sniper"
+  },
+  "enemies": {
+   "carry": "drow_ranger",
+   "hard_support": "witch_doctor",
+   "mid": "keeper_of_the_light",
+   "offlane": "legion_commander",
+   "soft_support": "windrunner"
+  },
+  "match": 9130499926,
+  "start": 1796831987
+ },
+ {
+  "allies": {
+   "carry": "juggernaut",
+   "hard_support": "bane",
+   "mid": "queenofpain",
+   "offlane": "void_spirit",
+   "soft_support": "pudge"
+  },
+  "enemies": {
+   "carry": "sven",
+   "hard_support": "windrunner",
+   "mid": "earthshaker",
+   "offlane": "brewmaster",
+   "soft_support": "bounty_hunter"
+  },
+  "match": 9130499918,
+  "start": 1796831999
+ },
+ {
+  "allies": {
+   "carry": "nevermore",
+   "hard_support": "undying",
+   "mid": "lina",
+   "offlane": "night_stalker",
+   "soft_support": "dark_seer"
+  },
+  "enemies": {
+   "carry": "monkey_king",
+   "hard_support": "abaddon",
+   "mid": "storm_spirit",
+   "offlane": "bristleback",
+   "soft_support": "tiny"
+  },
+  "match": 9130499905,
+  "start": 1796831997
+ },
+ {
+  "allies": {
+   "carry": "faceless_void",
+   "hard_support": "crystal_maiden",
+   "mid": "weaver",
+   "offlane": "dark_seer",
+   "soft_support": "abaddon"
+  },
+  "enemies": {
+   "carry": "phantom_lancer",
+   "hard_support": "dazzle",
+   "mid": "void_spirit",
+   "offlane": "beastmaster",
+   "soft_support": "pudge"
+  },
+  "match": 9130499902,
+  "start": 1796831997
+ },
+ {
+  "allies": {
+   "carry": "weaver",
+   "hard_support": "jakiro",
+   "mid": "huskar",
+   "offlane": "night_stalker",
+   "soft_support": "techies"
+  },
+  "enemies": {
+   "carry": "sniper",
+   "hard_support": "hoodwink",
+   "mid": "magnataur",
+   "offlane": "omniknight",
+   "soft_support": "pudge"
+  },
+  "match": 9130499897,
+  "start": 1796831994
+ },
+ {
+  "allies": {
+   "carry": "sven",
+   "hard_support": "disruptor",
+   "mid": "monkey_king",
+   "offlane": "axe",
+   "soft_support": "skywrath_mage"
+  },
+  "enemies": {
+   "carry": "juggernaut",
+   "hard_support": "ancient_apparition",
+   "mid": "templar_assassin",
+   "offlane": "night_stalker",
+   "soft_support": "rubick"
+  },
+  "match": 9130499896,
+  "start": 1796831993
+ },
+ {
+  "allies": {
+   "carry": "kez",
+   "hard_support": "lich",
+   "mid": "zuus",
+   "offlane": "tiny",
+   "soft_support": "windrunner"
+  },
+  "enemies": {
+   "carry": "monkey_king",
+   "hard_support": "dazzle",
+   "mid": "earthshaker",
+   "offlane": "legion_commander",
+   "soft_support": "skywrath_mage"
+  },
+  "match": 9130499895,
+  "start": 1796831992
+ },
+ {
+  "allies": {
+   "carry": "templar_assassin",
+   "hard_support": "dazzle",
+   "mid": "broodmother",
+   "offlane": "slardar",
+   "soft_support": "earthshaker"
+  },
+  "enemies": {
+   "carry": "phantom_assassin",
+   "hard_support": "oracle",
+   "mid": "sand_king",
+   "offlane": "magnataur",
+   "soft_support": "lion"
+  },
+  "match": 9130499892,
+  "start": 1796831988
+ },
+ {
+  "allies": {
+   "carry": "phantom_lancer",
+   "hard_support": "hoodwink",
+   "mid": "skywrath_mage",
+   "offlane": "axe",
+   "soft_support": "nyx_assassin"
+  },
+  "enemies": {
+   "carry": "marci",
+   "hard_support": "lich",
+   "mid": "queenofpain",
+   "offlane": "dragon_knight",
+   "soft_support": "windrunner"
+  },
+  "match": 9130499869,
+  "start": 1796831997
+ },
+ {
+  "allies": {
+   "carry": "troll_warlord",
+   "hard_support": "undying",
+   "mid": "void_spirit",
+   "offlane": "kunkka",
+   "soft_support": "magnataur"
+  },
+  "enemies": {
+   "carry": "monkey_king",
+   "hard_support": "pugna",
+   "mid": "huskar",
+   "offlane": "axe",
+   "soft_support": "lina"
+  },
+  "match": 9130499859,
+  "start": 1796831979
+ },
+ {
+  "allies": {
+   "carry": "kez",
+   "hard_support": "lion",
+   "mid": "riki",
+   "offlane": "magnataur",
+   "soft_support": "shadow_demon"
+  },
+  "enemies": {
+   "carry": "juggernaut",
+   "hard_support": "disruptor",
+   "mid": "obsidian_destroyer",
+   "offlane": "legion_commander",
+   "soft_support": "tusk"
+  },
+  "match": 9130499857,
+  "start": 1796831967
+ },
+ {
+  "allies": {
+   "carry": "phantom_lancer",
+   "hard_support": "dazzle",
+   "mid": "visage",
+   "offlane": "omniknight",
+   "soft_support": "winter_wyvern"
+  },
+  "enemies": {
+   "carry": "antimage",
+   "hard_support": "witch_doctor",
+   "mid": "sniper",
+   "offlane": "earthshaker",
+   "soft_support": "snapfire"
+  },
+  "match": 9130599976,
+  "start": 1796834808
+ },
+ {
+  "allies": {
+   "carry": "skeleton_king",
+   "hard_support": "jakiro",
+   "mid": "rubick",
+   "offlane": "axe",
+   "soft_support": "grimstroke"
+  },
+  "enemies": {
+   "carry": "antimage",
+   "hard_support": "dark_willow",
+   "mid": "tinker",
+   "offlane": "legion_commander",
+   "soft_support": "invoker"
+  },
+  "match": 9130599967,
+  "start": 1796834803
+ },
+ {
+  "allies": {
+   "carry": "luna",
+   "hard_support": "shadow_demon",
+   "mid": "earthshaker",
+   "offlane": "doom_bringer",
+   "soft_support": "tiny"
+  },
+  "enemies": {
+   "carry": "kez",
+   "hard_support": "warlock",
+   "mid": "primal_beast",
+   "offlane": "magnataur",
+   "soft_support": "nyx_assassin"
+  },
+  "match": 9130599966,
+  "start": 1796834802
+ },
+ {
+  "allies": {
+   "carry": "slark",
+   "hard_support": "wisp",
+   "mid": "ember_spirit",
+   "offlane": "undying",
+   "soft_support": "shadow_shaman"
+  },
+  "enemies": {
+   "carry": "juggernaut",
+   "hard_support": "ogre_magi",
+   "mid": "obsidian_destroyer",
+   "offlane": "dragon_knight",
+   "soft_support": "zuus"
+  },
+  "match": 9130599964,
+  "start": 1796834798
+ },
+ {
+  "allies": {
+   "carry": "clinkz",
+   "hard_support": "grimstroke",
+   "mid": "windrunner",
+   "offlane": "magnataur",
+   "soft_support": "ogre_magi"
+  },
+  "enemies": {
+   "carry": "faceless_void",
+   "hard_support": "ringmaster",
+   "mid": "kez",
+   "offlane": "abaddon",
+   "soft_support": "undying"
+  },
+  "match": 9130599963,
+  "start": 1796834797
+ },
+ {
+  "allies": {
+   "carry": "phantom_lancer",
+   "hard_support": "lich",
+   "mid": "arc_warden",
+   "offlane": "primal_beast",
+   "soft_support": "silencer"
+  },
+  "enemies": {
+   "carry": "ursa",
+   "hard_support": "ancient_apparition",
+   "mid": "sniper",
+   "offlane": "pudge",
+   "soft_support": "lion"
+  },
+  "match": 9130599954,
+  "start": 1796834808
+ },
+ {
+  "allies": {
+   "carry": "antimage",
+   "hard_support": "disruptor",
+   "mid": "arc_warden",
+   "offlane": "sand_king",
+   "soft_support": "silencer"
+  },
+  "enemies": {
+   "carry": "spectre",
+   "hard_support": "lich",
+   "mid": "batrider",
+   "offlane": "pudge",
+   "soft_support": "skywrath_mage"
+  },
+  "match": 9130599953,
+  "start": 1796834808
+ },
+ {
+  "allies": {
+   "carry": "monkey_king",
+   "hard_support": "ogre_magi",
+   "mid": "necrolyte",
+   "offlane": "centaur",
+   "soft_support": "pudge"
+  },
+  "enemies": {
+   "carry": "faceless_void",
+   "hard_support": "warlock",
+   "mid": "batrider",
+   "offlane": "dawnbreaker",
+   "soft_support": "jakiro"
+  },
+  "match": 9130599943,
+  "start": 1796834807
+ },
+ {
+  "allies": {
+   "carry": "monkey_king",
+   "hard_support": "enchantress",
+   "mid": "arc_warden",
+   "offlane": "visage",
+   "soft_support": "venomancer"
+  },
+  "enemies": {
+   "carry": "phantom_lancer",
+   "hard_support": "lich",
+   "mid": "luna",
+   "offlane": "axe",
+   "soft_support": "witch_doctor"
+  },
+  "match": 9130599942,
+  "start": 1796834807
+ },
+ {
+  "allies": {
+   "carry": "phantom_assassin",
+   "hard_support": "disruptor",
+   "mid": "tinker",
+   "offlane": "razor",
+   "soft_support": "bounty_hunter"
+  },
+  "enemies": {
+   "carry": "gyrocopter",
+   "hard_support": "zuus",
+   "mid": "invoker",
+   "offlane": "death_prophet",
+   "soft_support": "earthshaker"
+  },
+  "match": 9130599939,
+  "start": 1796834804
+ },
+ {
+  "allies": {
+   "carry": "phantom_lancer",
+   "hard_support": "zuus",
+   "mid": "invoker",
+   "offlane": "life_stealer",
+   "soft_support": "visage"
+  },
+  "enemies": {
+   "carry": "phantom_assassin",
+   "hard_support": "lina",
+   "mid": "riki",
+   "offlane": "magnataur",
+   "soft_support": "earthshaker"
+  },
+  "match": 9130599938,
+  "start": 1796834802
+ },
+ {
+  "allies": {
+   "carry": "monkey_king",
+   "hard_support": "dazzle",
+   "mid": "kunkka",
+   "offlane": "legion_commander",
+   "soft_support": "winter_wyvern"
+  },
+  "enemies": {
+   "carry": "wisp",
+   "hard_support": "hoodwink",
+   "mid": "leshrac",
+   "offlane": "abaddon",
+   "soft_support": "rubick"
+  },
+  "match": 9130599937,
+  "start": 1796834799
+ },
+ {
+  "allies": {
+   "carry": "meepo",
+   "hard_support": "rubick",
+   "mid": "necrolyte",
+   "offlane": "earthshaker",
+   "soft_support": "spirit_breaker"
+  },
+  "enemies": {
+   "carry": "muerta",
+   "hard_support": "winter_wyvern",
+   "mid": "arc_warden",
+   "offlane": "nyx_assassin",
+   "soft_support": "bounty_hunter"
+  },
+  "match": 9130599934,
+  "start": 1796834794
+ },
+ {
+  "allies": {
+   "carry": "phantom_assassin",
+   "hard_support": "warlock",
+   "mid": "ursa",
+   "offlane": "bristleback",
+   "soft_support": "pudge"
+  },
+  "enemies": {
+   "carry": "antimage",
+   "hard_support": "lich",
+   "mid": "obsidian_destroyer",
+   "offlane": "kez",
+   "soft_support": "sniper"
+  },
+  "match": 9130599932,
+  "start": 1796834777
+ },
+ {
+  "allies": {
+   "carry": "luna",
+   "hard_support": "magnataur",
+   "mid": "ember_spirit",
+   "offlane": "abyssal_underlord",
+   "soft_support": "rubick"
+  },
+  "enemies": {
+   "carry": "juggernaut",
+   "hard_support": "witch_doctor",
+   "mid": "storm_spirit",
+   "offlane": "tidehunter",
+   "soft_support": "zuus"
+  },
+  "match": 9130599920,
+  "start": 1796834809
+ },
+ {
+  "allies": {
+   "carry": "luna",
+   "hard_support": "pudge",
+   "mid": "void_spirit",
+   "offlane": "kunkka",
+   "soft_support": "techies"
+  },
+  "enemies": {
+   "carry": "alchemist",
+   "hard_support": "wisp",
+   "mid": "lone_druid",
+   "offlane": "earthshaker",
+   "soft_support": "vengefulspirit"
+  },
+  "match": 9130599918,
+  "start": 1796834808
+ },
+ {
+  "allies": {
+   "carry": "furion",
+   "hard_support": "ringmaster",
+   "mid": "earthshaker",
+   "offlane": "omniknight",
+   "soft_support": "bounty_hunter"
+  },
+  "enemies": {
+   "carry": "riki",
+   "hard_support": "crystal_maiden",
+   "mid": "leshrac",
+   "offlane": "dawnbreaker",
+   "soft_support": "venomancer"
+  },
+  "match": 9130599917,
+  "start": 1796834808
+ },
+ {
+  "allies": {
+   "carry": "luna",
+   "hard_support": "shadow_shaman",
+   "mid": "riki",
+   "offlane": "visage",
+   "soft_support": "undying"
+  },
+  "enemies": {
+   "carry": "slark",
+   "hard_support": "pugna",
+   "mid": "earth_spirit",
+   "offlane": "dawnbreaker",
+   "soft_support": "spirit_breaker"
+  },
+  "match": 9130599916,
+  "start": 1796834808
+ },
+ {
+  "allies": {
+   "carry": "phantom_assassin",
+   "hard_support": "techies",
+   "mid": "queenofpain",
+   "offlane": "axe",
+   "soft_support": "invoker"
+  },
+  "enemies": {
+   "carry": "clinkz",
+   "hard_support": "shadow_shaman",
+   "mid": "earthshaker",
+   "offlane": "abaddon",
+   "soft_support": "rattletrap"
+  },
+  "match": 9130599911,
+  "start": 1796834807
+ },
+ {
+  "allies": {
+   "carry": "morphling",
+   "hard_support": "shadow_shaman",
+   "mid": "clinkz",
+   "offlane": "legion_commander",
+   "soft_support": "lich"
+  },
+  "enemies": {
+   "carry": "sven",
+   "hard_support": "grimstroke",
+   "mid": "nevermore",
+   "offlane": "ogre_magi",
+   "soft_support": "hoodwink"
+  },
+  "match": 9130599910,
+  "start": 1796834807
+ },
+ {
+  "allies": {
+   "carry": "faceless_void",
+   "hard_support": "crystal_maiden",
+   "mid": "invoker",
+   "offlane": "primal_beast",
+   "soft_support": "ogre_magi"
+  },
+  "enemies": {
+   "carry": "juggernaut",
+   "hard_support": "dazzle",
+   "mid": "monkey_king",
+   "offlane": "slardar",
+   "soft_support": "pudge"
+  },
+  "match": 9130599909,
+  "start": 1796834807
+ },
+ {
+  "allies": {
+   "carry": "muerta",
+   "hard_support": "omniknight",
+   "mid": "viper",
+   "offlane": "skeleton_king",
+   "soft_support": "abyssal_underlord"
+  },
+  "enemies": {
+   "carry": "phantom_assassin",
+   "hard_support": "lion",
+   "mid": "luna",
+   "offlane": "sven",
+   "soft_support": "venomancer"
+  },
+  "match": 9130599907,
+  "start": 1796834804
+ },
+ {
+  "allies": {
+   "carry": "life_stealer",
+   "hard_support": "rubick",
+   "mid": "necrolyte",
+   "offlane": "lycan",
+   "soft_support": "nyx_assassin"
+  },
+  "enemies": {
+   "carry": "faceless_void",
+   "hard_support": "ringmaster",
+   "mid": "skywrath_mage",
+   "offlane": "legion_commander",
+   "soft_support": "mirana"
+  },
+  "match": 9130599903,
+  "start": 1796834803
+ }
+]

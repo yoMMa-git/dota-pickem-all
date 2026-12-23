@@ -323,12 +323,18 @@ function showDecision(data) {
     }
   }
   for (const change of data.changes) detail.append(node('p',catalog[change.hero].name + ' · ' + change.before + ' → ' + (change.after || 'вне тройки')));
+  for (const alt of data.rejected || []) {
+    detail.append(node('strong', catalog[alt.hero].name + ' остался вне тройки · исходное место ' + alt.rank));
+    for (const text of alt.objections) detail.append(node('p','Возражение · ' + text));
+    detail.append(node('p', 'Основание выбора ' + catalog[alt.selected].name + ' · ' + alt.reason));
+  }
   for (const agent of data.agents) {
     const trace = node('details');
     trace.append(node('summary',names[agent.agent] + ' · ' + ({ok:'готово',unknown:'мало данных',error:'ответ отклонён'})[agent.status]),
       node('small','Запросы к модели — ' + agent.trace.requests + ' · ' + agent.trace.elapsed_ms + ' мс'),
       node('small','По запросу модели — ' + (agent.trace.requested_tools.join(', ') || 'нет')),
       node('small','Все обращения к данным — ' + agent.trace.actions.join(' · ')));
+    if (agent.confidence != null) trace.append(node('small', 'Опора на доступные данные · ' + Math.round(100 * agent.confidence) + '% (оценка полноты, не шанс победы)'));
     detail.append(trace);
   }
   panel.append(detail);

@@ -1,0 +1,3 @@
+FROM muse-glimmer-1.5:latest
+PARAMETER num_ctx 8192
+PARAMETER num_gpu 42

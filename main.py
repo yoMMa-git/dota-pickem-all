@@ -17,7 +17,7 @@ data_dir = Path(__file__).parent / "data"
 snapshot = json.loads((data_dir / "7.42a.json").read_text())
 # The ranking and final card share one snapshot identity across all agent inputs.
 digest = hashlib.sha256(snapshot["data_version"].encode())
-for part in ("lanes", "mechanics", "catalog", "purchases"):
+for part in ("lanes", "mechanics", "catalog", "purchases", "duration"):
     digest.update((data_dir / f"{part}-7.42a.json").read_bytes())
 snapshot["data_version"] = f'7.42a-{digest.hexdigest()[:12]}'
 hero_names = {h["hero"] for h in snapshot["heroes"]}

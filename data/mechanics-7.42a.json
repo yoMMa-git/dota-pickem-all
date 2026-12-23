@@ -1,5 +1,5 @@
 {
-  "version": "7.42a-r2",
+  "version": "7.42a-r3",
   "ability_tags": {
     "mana_loss": [
       "antimage_mana_break",
@@ -93,6 +93,19 @@
     "resist": [
       "antimage_counterspell",
       "juggernaut_blade_fury"
+    ],
+    "break_passive": [
+      "viper_viper_strike"
+    ],
+    "passive_defense": [
+      "bristleback_bristleback"
+    ],
+    "debuff_immunity": [
+      "life_stealer_rage",
+      "juggernaut_blade_fury"
+    ],
+    "dispel_silence": [
+      "silencer_global_silence"
     ]
   },
   "item_tags": {
@@ -258,6 +271,24 @@
       "condition": "Магический урон снижается при активном сопротивлении. Для Blade Fury важен момент включения.",
       "source": "OpenDota constants / catalog-7.42a.json",
       "patch": "7.42a"
+    },
+    {
+      "id": "break_defense",
+      "kind": "versus",
+      "effect": "break_passive",
+      "target": "passive_defense",
+      "condition": "Viper Strike отключает пассивную защиту Bristleback при действующем эффекте. Учитывайте направление удара, снижение урона применяется сбоку и со спины.",
+      "patch": "7.42a",
+      "source": "OpenDota constants / catalog-7.42a.json"
+    },
+    {
+      "id": "prevent_silence",
+      "kind": "versus",
+      "effect": "debuff_immunity",
+      "target": "dispel_silence",
+      "condition": "Активируйте защиту до Global Silence. После запрета заклинаний включить её нельзя. Учитывайте остаток длительности запрета после окончания защиты.",
+      "patch": "7.42a",
+      "source": "OpenDota constants / catalog-7.42a.json"
     }
   ],
   "item_constraints": {

@@ -230,3 +230,5 @@ __marimo__/
 /.codex/
 /.agents/
 /reports/live/
+/reports/live-cold-start/
+/reports/live-offload/

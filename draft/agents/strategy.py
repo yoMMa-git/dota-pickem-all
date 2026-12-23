@@ -1,8 +1,10 @@
 """Проверяемые признаки по именам способностей снимка OpenDota."""
 
+import json
 from functools import lru_cache
 
-from draft.agents.mechanics import CATALOG, HERO_EFFECTS
+from draft.agents.items import BY_ID, ITEMS, purchase_snapshot
+from draft.agents.mechanics import CATALOG, DATA, HERO_EFFECTS
 
 TRAITS = {
     "инициация": "axe_berserkers_call tidehunter_ravage legion_commander_duel enigma_black_hole",
@@ -73,3 +75,48 @@ for label, keys in {
     "регенерация": "invoker_quas",
 }.items():
     TRAITS[label] = TRAITS.get(label, "") + " " + keys
+
+# Длительность матча — наблюдаемая характеристика, причинный эффект не оцениваем.
+DURATION = json.loads((DATA / "duration-7.42a.json").read_text())
+TRAITS.update(
+    {
+        "зависимость от запаса маны": "medusa_mana_shield storm_spirit_ball_lightning obsidian_destroyer_arcane_orb",
+        "иммунитет к отрицательным эффектам": "juggernaut_blade_fury life_stealer_rage",
+        "отключение пассивных способностей": "viper_viper_strike",
+        "сопротивление магии": "antimage_counterspell juggernaut_blade_fury life_stealer_rage oracle_fates_edict",
+        "постоянное усиление за убийства": "slark_essence_shift lion_finger_of_death",
+        "усиление с уровнями формы": "dragon_knight_elder_dragon_form",
+    }
+)
+
+
+@lru_cache(maxsize=1024)
+def resources(hero, role, version):
+    rows = purchase_snapshot()["heroes"].get(hero, {}).get(role, {}).get("core", [])
+    priced = [
+        (ITEMS[BY_ID[row["id"]]]["cost"], row["count"])
+        for row in rows
+        if row["id"] in BY_ID and ITEMS[BY_ID[row["id"]]]["cost"]
+    ]
+    n = sum(count for _, count in priced)
+    return dict(
+        observations=n,
+        mean_cost=round(sum(price * count for price, count in priced) / n)
+        if n >= 30
+        else None,
+    )
+
+
+def context_lines(hero, role, version):
+    lines = []
+    for label, (n, w) in zip(
+        ("10–29 мин", "30–44 мин", "45+ мин"), DURATION["heroes"][hero]
+    ):
+        if n >= 30:
+            lines.append(f"{label} {w}/{n} побед ({w / n:.0%})")
+    cost = resources(hero, role, version)
+    if cost["mean_cost"]:
+        lines.append(
+            f"Средняя цена основной покупки на {role} — {cost['mean_cost']} золота ({cost['observations']} наблюдений)"
+        )
+    return lines

@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import csv
+import hashlib
 import json
 import random
 from itertools import combinations
@@ -17,6 +18,7 @@ from draft.config import Config
 from draft.orchestrator import recommend
 from draft.service import process
 from main import AnalysisContext, hero_names, lane_data, snapshot
+from scripts.control import controls
 
 roles = list(snapshot["role_data"]["positions"])
 methods = [
@@ -85,13 +87,40 @@ def distribution(values):
     )
 
 
-async def experiment(live, out):
+async def experiment(live, out, control=False):
     out.mkdir(exist_ok=True, parents=True)
     cfg = Config.load() if live else Config()
     if live and not cfg.enabled:
         raise ValueError("Нет конфигурации модели")
     dev = development()
-    drafts = list(scenarios())
+    drafts, targets = zip(*controls()) if control else (list(scenarios()), [None] * 50)
+    manifest = dict(
+        data=version,
+        control=control,
+        model=cfg.model,
+        temperature=0,
+        config=cfg.model_dump(exclude={"url", "key"}),
+        fingerprint=hashlib.sha256(
+            b"".join(
+                p.read_bytes()
+                for p in sorted(
+                    [
+                        *Path("draft").rglob("*.py"),
+                        Path(__file__),
+                        Path("scripts/control.py"),
+                        Path("tests/fixtures/control-20261209.json"),
+                    ]
+                )
+            )
+        ).hexdigest(),
+    )
+    meta = out / "manifest.json"
+    if meta.exists() and live and json.loads(meta.read_text()) != manifest:
+        raise ValueError("Изменились условия. Нужен отдельный каталог.")
+    meta.write_text(json.dumps(manifest, indent=2))
+    checkpoints = out / "checkpoints"
+    if live:
+        checkpoints.mkdir(exist_ok=True)
 
     def key(d):
         return d.target_role, tuple(sorted(d.allies)), tuple(sorted(d.enemies))
@@ -110,7 +139,7 @@ async def experiment(live, out):
             )
         )
     write_csv(out / "coverage.csv", audit)
-    (out / "synthetic.json").write_text(
+    (out / ("control.json" if control else "synthetic.json")).write_text(
         json.dumps([d.model_dump() for d in drafts], indent=1)
     )
     rows = []
@@ -120,111 +149,163 @@ async def experiment(live, out):
         variants.extend(
             ("multi_agent", a) for a in [*SPECIALISTS, "CriticAgent", "revision"]
         )
-    for method, disabled in variants:
-        llm = method in methods[-2:]
-        for repeat in range(3 if live and llm else 1):
-            for i, d in enumerate(drafts):
-                t = perf_counter()
-                picks = recommend(
-                    d, snapshot, lane_data["pairs"], limit=None
-                ).recommendations
-                allowed = {p.hero for p in picks}
-                agents = []
-                material = "Н/П"
-                fallback = None
-                actual = method
-                changed = False
-                if method in methods[:2]:
+    jobs = [
+        (m, a, j, i)
+        for j in range(3 if live else 1)
+        for i in range(len(drafts))
+        for m, a in variants
+        if j == 0 or m in methods[-2:]
+    ]
+    jobs.sort(key=lambda job: job[0] in methods[-2:])
+    outages = 0
+    for method, disabled, repeat, i in jobs:
+        d = drafts[i]
+        cache = checkpoints / f"{method}-{disabled}-{repeat}-{i}.json"
+        if live and cache.exists():
+            saved = json.loads(cache.read_text())
+            rows.append(saved["row"])
+            blind.append(saved["blind"])
+            continue
+        events = []
+        facts = {}
+        t = perf_counter()
+        picks = recommend(d, snapshot, lane_data["pairs"], limit=None).recommendations
+        allowed = {p.hero for p in picks}
+        agents = []
+        material = "Н/П"
+        fallback = None
+        actual = method
+        changed = False
+        if method in methods[:2]:
 
-                    def metric(p):
-                        adjustments = [
-                            p.breakdown[k].value - 0.5
-                            for k in ("synergy", "counter")
-                            if k in p.breakdown
-                        ]
-                        return p.win_rate + (
-                            mean(adjustments)
-                            if adjustments and method == "win_rate_matchups"
-                            else 0
-                        )
-
-                    heroes = [
-                        p.hero
-                        for p in sorted(picks, key=lambda p: (-metric(p), p.hero))[:3]
-                    ]
-                    ms = (perf_counter() - t) * 1000
-                else:
-                    r = await process(
-                        d.model_copy(
-                            update={"analysis_mode": method if llm else "rules"}
-                        ),
-                        snapshot,
-                        lane_data,
-                        cfg,
-                        disabled,
-                    )
-                    heroes = [p["hero"] for p in r["recommendations"]]
-                    agents = r["agents"]
-                    material = json.dumps(
-                        {
-                            h: {
-                                "основания": [
-                                    f
-                                    for review in r["reviews"]
-                                    for f in review.findings
-                                    if f.startswith(h + " · ")
-                                ],
-                                "советы": [
-                                    e.text
-                                    for review in r["reviews"]
-                                    for e in review.explanations
-                                    if e.hero == h
-                                ],
-                            }
-                            for h in heroes
-                        },
-                        ensure_ascii=False,
-                    )
-                    actual = r["actual_mode"]
-                    fallback = r["fallback"]
-                    changed = bool(r["changes"])
-                    ms = r["elapsed_ms"]
-                votes = [
-                    {c.hero for c in a.candidates}
-                    for a in agents[: len(SPECIALISTS)]
-                    if a.agent in SPECIALISTS and a.candidates
+            def metric(p):
+                adjustments = [
+                    p.breakdown[k].value - 0.5
+                    for k in ("synergy", "counter")
+                    if k in p.breakdown
                 ]
-                pairs = [len(a & b) / len(a | b) for a, b in combinations(votes, 2)]
-                row = dict(
-                    case=i,
-                    repeat=repeat,
-                    method=method,
-                    disabled=disabled,
-                    actual=actual,
-                    fallback=fallback,
-                    picks=" ".join(heroes),
-                    valid=len(heroes) == len(set(heroes)) == min(3, len(allowed))
-                    and set(heroes) <= allowed,
-                    ms=round(ms, 3),
-                    tokens=sum(a.trace.tokens or 0 for a in agents) if agents else None,
-                    changed=changed,
-                    agreement=mean(pairs) if pairs else None,
+                return p.win_rate + (
+                    mean(adjustments)
+                    if adjustments and method == "win_rate_matchups"
+                    else 0
                 )
-                rows.append(row)
-                blind.append(
-                    dict(
-                        material=material,
-                        case=i,
-                        picks=row["picks"],
-                        role="",
-                        synergy="",
-                        counter="",
-                        strategy="",
-                        explanation="",
-                        items="",
-                    )
+
+            ranked = [p.hero for p in sorted(picks, key=lambda p: (-metric(p), p.hero))]
+            heroes = ranked[:3]
+            ms = (perf_counter() - t) * 1000
+        else:
+            r = await process(
+                d.model_copy(
+                    update={
+                        "analysis_mode": method if method in methods[-2:] else "rules"
+                    }
+                ),
+                snapshot,
+                lane_data,
+                cfg,
+                disabled,
+            )
+            heroes = [p["hero"] for p in r["recommendations"]]
+            ranked = heroes + [p.hero for p in picks if p.hero not in heroes]
+            events = [m.model_dump() for m in r["messages"]]
+            facts = {
+                ref: r["facts"][ref].model_dump()
+                for m in r["messages"]
+                for ref in m.choice.references
+            }
+            agents = r["agents"]
+            material = json.dumps(
+                {
+                    h: {
+                        "основания": [
+                            f
+                            for review in r["reviews"]
+                            for f in review.findings
+                            if f.startswith(h + " · ")
+                        ],
+                        "советы": [
+                            e.text
+                            for review in r["reviews"]
+                            for e in review.explanations
+                            if e.hero == h
+                        ],
+                    }
+                    for h in heroes
+                },
+                ensure_ascii=False,
+            )
+            actual = r["actual_mode"]
+            fallback = r["fallback"]
+            changed = bool(r["changes"])
+            ms = r["elapsed_ms"]
+        votes = [
+            {c.hero for c in a.candidates}
+            for a in agents[: len(SPECIALISTS)]
+            if a.agent in SPECIALISTS and a.candidates
+        ]
+        pairs = [len(a & b) / len(a | b) for a, b in combinations(votes, 2)]
+        row = dict(
+            hit3=targets[i] in heroes if control else None,
+            recall10=targets[i] in ranked[:10] if control else None,
+            shortlist=targets[i] in [p.hero for p in picks[: cfg.candidates]]
+            if control
+            else None,
+            revised=any(e["kind"] == "REVISION" for e in events),
+            errors=sum(a.status == "error" for a in agents),
+            case=i,
+            repeat=repeat,
+            method=method,
+            disabled=disabled,
+            actual=actual,
+            fallback=fallback,
+            picks=" ".join(heroes),
+            valid=len(heroes) == len(set(heroes)) == min(3, len(allowed))
+            and set(heroes) <= allowed,
+            ms=round(ms, 3),
+            tokens=sum(a.trace.tokens or 0 for a in agents) if agents else None,
+            changed=changed,
+            agreement=mean(pairs) if pairs else None,
+        )
+        rows.append(row)
+        blind.append(
+            dict(
+                material=material,
+                case=i,
+                picks=row["picks"],
+                role="",
+                synergy="",
+                counter="",
+                strategy="",
+                explanation="",
+                items="",
+            )
+        )
+        if live:
+            part = cache.with_suffix(".tmp")
+            part.write_text(
+                json.dumps(
+                    dict(row=row, blind=blind[-1], events=events, facts=facts),
+                    ensure_ascii=False,
                 )
-            write_csv(out / "results.csv", rows)
+            )
+            part.replace(cache)
+            outages = outages + 1 if fallback else 0
+            if outages >= 5:
+                raise RuntimeError(
+                    "Пять резервных ответов подряд. Проверьте провайдера перед продолжением."
+                )
+            print(
+                len(rows),
+                len(jobs),
+                method,
+                disabled,
+                repeat,
+                i,
+                actual,
+                fallback,
+                flush=True,
+            )
+    write_csv(out / "results.csv", rows)
     order = list(range(len(rows)))
     random.Random(197).shuffle(order)
     (out / "materials.json").write_text(
@@ -248,7 +329,6 @@ async def experiment(live, out):
         ],
     )
     (out / "key.json").write_text(json.dumps(order))
-    import hashlib
 
     prompt_version = hashlib.sha256(
         Path("draft/agents/panel.py").read_bytes()
@@ -263,6 +343,7 @@ async def experiment(live, out):
         groups={},
     )
     bars = []
+    scale = 390 / max(r["ms"] for r in rows)
     for method, disabled in variants:
         group = [r for r in rows if (r["method"], r["disabled"]) == (method, disabled)]
         for status in ("success", "fallback"):
@@ -276,12 +357,18 @@ async def experiment(live, out):
             summary["groups"][label] = dict(
                 **stats,
                 n=len(selected),
+                hit3=sum(r["hit3"] for r in selected) if control else None,
+                recall10=sum(r["recall10"] for r in selected) if control else None,
+                shortlist=sum(r["shortlist"] for r in selected) if control else None,
+                revised=sum(r["revised"] for r in selected),
+                tokens=sum(r["tokens"] or 0 for r in selected),
+                fallback_rate=sum(bool(r["fallback"]) for r in group) / len(group),
                 valid=sum(r["valid"] for r in selected),
                 changed=sum(r["changed"] for r in selected),
             )
             y = 30 + len(bars) * 24
             bars.append(
-                f'<text x="0" y="{y}">{label}</text><rect x="520" y="{y - 13}" width="{min(400, stats["p95"] * 10)}" height="14" fill="teal"/><text x="930" y="{y}">{stats["p95"]:.2f} мс</text>'
+                f'<text x="0" y="{y}">{label}</text><rect x="520" y="{y - 13}" width="{stats["p95"] * scale}" height="14" fill="teal"/><text x="930" y="{y}">{stats["p95"]:.2f} мс</text>'
             )
     (out / "p95.svg").write_text(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="{50 + 24 * len(bars)}">'
@@ -297,5 +384,18 @@ async def experiment(live, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
+    parser.add_argument("--control", action="store_true")
     args = parser.parse_args()
-    asyncio.run(experiment(args.live, Path("reports/live" if args.live else "reports")))
+    asyncio.run(
+        experiment(
+            args.live,
+            Path(
+                "reports/live"
+                if args.live
+                else "reports/control"
+                if args.control
+                else "reports"
+            ),
+            args.control,
+        )
+    )

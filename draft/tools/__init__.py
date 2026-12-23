@@ -1,7 +1,7 @@
 from pydantic import BaseModel, ConfigDict
 
 from draft.agents import items
-from draft.agents.strategy import profile, team
+from draft.agents.strategy import context_lines, profile, team
 from draft.coordination.contracts import Evidence
 
 TOOLS = dict(
@@ -102,6 +102,9 @@ class ToolRegistry:
             lines = [
                 f"{k} ({v})" for k, v in traits.items() if field == "team" or k in gaps
             ]
+            if field == "team":
+                lines = context_lines(hero, d.target_role, version) + lines
+                source = "OpenDota constants и Explorer, STRATZ purchases"
         elif field in ("stages", "alternatives"):
             build = items.build(hero, d)
             source = build["source"] if field == "stages" else source
