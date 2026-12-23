@@ -6,3 +6,22 @@ services:
     healthCheckPath: /health
     autoDeployTrigger: "off"
     branch: codex/draft-agents-render
+    envVars:
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
+      - key: LLM_REQUIRE_API_KEY
+        value: "true"
+      - key: LLM_MAX_CANDIDATES
+        value: "4"
+      - key: LLM_MAX_CONCURRENCY
+        value: "1"
+      - key: LLM_MIN_INTERVAL
+        value: "12"
+      - key: LLM_MAX_COMPLETION_TOKENS
+        value: "1024"
+      - key: LLM_TIMEOUT
+        value: "120"
+      - key: LLM_TOTAL_BUDGET
+        value: "360"

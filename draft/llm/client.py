@@ -2,6 +2,7 @@ import asyncio
 from collections import deque
 import json
 import logging
+import math
 from pathlib import Path
 from time import monotonic
 import os
@@ -16,10 +17,13 @@ class Settings(BaseModel):
     base_url: str = ""
     model: str = ""
     api_key: SecretStr = SecretStr("")
+    require_api_key: bool = False
     timeout: float = Field(default=45, gt=0, le=600)
     concurrency: int = Field(default=2, ge=1, le=16)
     json_schema: bool = True
     requests_per_minute: int = Field(default=120, ge=1, le=10000)
+    min_interval: float = Field(default=0, ge=0, le=60)
+    max_completion_tokens: int | None = Field(default=None, gt=0)
     max_agent_calls: int = Field(default=4, ge=2, le=4)
     total_budget: float = Field(default=45, gt=0, le=1800)
     candidates: int = Field(default=10, ge=1, le=10)
@@ -28,7 +32,8 @@ class Settings(BaseModel):
 
     @property
     def enabled(self):
-        return bool(self.model and self.base_url)
+        return bool(self.model and self.base_url and
+                    (not self.require_api_key or self.api_key.get_secret_value().strip()))
 
 
 def settings():
@@ -59,12 +64,17 @@ class ProviderError(ValueError):
     pass
 
 
+class RateLimited(ProviderError):
+    pass
+
+
 class LLMClient:
     def __init__(self, config, transport=None):
         self.config = config
         self.transport = transport
         self.recent = deque()
         self.slots = asyncio.Semaphore(config.concurrency)
+        self.next_chat = 0.0
 
     def session(self):
         return httpx.AsyncClient(base_url=self.config.base_url.rstrip("/") + "/",
@@ -72,6 +82,10 @@ class LLMClient:
 
     async def request(self, http, memory, agent, endpoint, payload=None):
         async with self.slots:
+            if payload is not None and self.config.min_interval:
+                scheduled = max(monotonic(), self.next_chat)
+                self.next_chat = scheduled + self.config.min_interval
+                await asyncio.sleep(max(0, scheduled - monotonic()))
             start = monotonic()
             while self.recent and start - self.recent[0] >= 60:
                 self.recent.popleft()
@@ -97,6 +111,14 @@ class LLMClient:
                 return body
             except httpx.HTTPStatusError as exc:
                 event["status"] = f"http_{exc.response.status_code}"
+                if payload is not None and exc.response.status_code == 429:
+                    delay = exc.response.headers.get("retry-after", "")
+                    try:
+                        seconds = float(delay)
+                    except ValueError:
+                        seconds = math.inf
+                    if 0 <= seconds <= 60:
+                        raise RateLimited(seconds) from None
             except httpx.TimeoutException:
                 event["status"] = "provider_timeout"
             except httpx.RequestError:
@@ -116,10 +138,9 @@ class LLMClient:
             raise ProviderError("model_unavailable")
 
     async def chat(self, http, memory, agent, messages, schemas, output_schema=None):
-        count = sum(c["agent"] == agent for c in memory.calls)
-        if count >= self.config.max_agent_calls:
-            raise ProviderError("agent_call_limit")
         payload = {"model": self.config.model, "messages": messages, "temperature": 0}
+        if self.config.max_completion_tokens is not None:
+            payload["max_completion_tokens"] = self.config.max_completion_tokens
         if output_schema is not None:
             payload["response_format"] = ({"type": "json_schema", "json_schema": {
                 "name": "agent_result", "strict": True, "schema": output_schema}}
@@ -127,7 +148,17 @@ class LLMClient:
         else:
             payload["tools"] = schemas
             payload["tool_choice"] = "required"
-        body = await self.request(http, memory, agent, "chat/completions", payload)
+        remaining = self.config.max_agent_calls - sum(c["agent"] == agent for c in memory.calls)
+        if remaining <= 0:
+            raise ProviderError("agent_call_limit")
+        for attempt in range(remaining):
+            try:
+                body = await self.request(http, memory, agent, "chat/completions", payload)
+                break
+            except RateLimited as exc:
+                if attempt + 1 == remaining:
+                    raise ProviderError("http_429") from None
+                await asyncio.sleep(exc.args[0])
         try:
             msg = body["choices"][0]["message"]
             if not isinstance(msg, dict) or msg.get("role") != "assistant":

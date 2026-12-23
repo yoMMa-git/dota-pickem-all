@@ -10,6 +10,14 @@ from draft.tools.registry import PERMISSIONS
 from main import DraftContext, app, lane_data, snapshot
 
 
+def test_provider_with_required_key():
+    options = dict(base_url="https://api.groq.com/openai/v1", model="openai/gpt-oss-120b",
+                   require_api_key=True)
+    assert not Settings(**options).enabled
+    assert not Settings(**options, api_key=" ").enabled
+    assert Settings(**options, api_key="test-key").enabled
+
+
 def draft(**changes):
     values = dict(patch="7.42a", allies=[], enemies=["abyssal_underlord"], bans=[],
                   target_role="carry", analysis_mode="multi_agent")
@@ -258,6 +266,28 @@ def test_secret_absent_from_trace_and_provider_failure(caplog):
     result = asyncio.run(coordinator(LLMClient(cfg, httpx.MockTransport(fail)), draft()).run())
     assert "mock-private-value" not in repr(result) + caplog.text
     assert result["fallback_reason"] == "http_401"
+
+
+@pytest.mark.parametrize("failures, expected", [(1, "single_agent"), (5, "rules")])
+def test_provider_rate_limit_obeys_agent_budget(failures, expected):
+    provider = Provider()
+    attempts = []
+
+    async def limited(request):
+        if request.method == "POST":
+            payload = json.loads(request.content)
+            assert payload["max_completion_tokens"] == 1024
+            attempts.append(payload)
+            if len(attempts) <= failures:
+                return httpx.Response(429, headers={"retry-after": "0"})
+        return await provider(request)
+
+    result = asyncio.run(coordinator(client(limited, max_completion_tokens=1024),
+                                     draft(analysis_mode="single_agent")).run())
+    assert result["actual_mode"] == expected
+    assert len(attempts) == (3 if failures == 1 else 4)
+    if expected == "rules":
+        assert result["fallback_reason"] == "http_429"
 
 
 def test_rules_have_citations_without_simulating_tools():
