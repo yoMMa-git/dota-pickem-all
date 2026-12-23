@@ -1,0 +1,79 @@
+{
+  "version": "7.42a-bf260417e3cb",
+  "prompt_version": "11c93f13e703",
+  "model": null,
+  "temperature": 0,
+  "config": {
+    "model": "",
+    "candidates": 10,
+    "proposals": 3,
+    "revisions": 1,
+    "finalists": 3,
+    "calls": 4,
+    "seconds": 45,
+    "parallel": 4
+  },
+  "dev_hits": {
+    "3": 0,
+    "10": 10,
+    "20": 14,
+    "127": 34
+  },
+  "groups": {
+    "win_rate  success": {
+      "p50": 2.346,
+      "p95": 3.384,
+      "mean_ci95": [
+        2.10932,
+        3.6891
+      ],
+      "n": 50,
+      "valid": 50,
+      "changed": 0
+    },
+    "win_rate_matchups  success": {
+      "p50": 2.86,
+      "p95": 15.623,
+      "mean_ci95": [
+        2.57782,
+        4.5772200000000005
+      ],
+      "n": 50,
+      "valid": 50,
+      "changed": 0
+    },
+    "draft_score  success": {
+      "p50": 5.49,
+      "p95": 21.19,
+      "mean_ci95": [
+        4.985,
+        7.4536
+      ],
+      "n": 50,
+      "valid": 50,
+      "changed": 0
+    },
+    "single_agent  fallback": {
+      "p50": 4.41,
+      "p95": 8.04,
+      "mean_ci95": [
+        4.219,
+        5.8104
+      ],
+      "n": 50,
+      "valid": 50,
+      "changed": 0
+    },
+    "multi_agent  fallback": {
+      "p50": 4.58,
+      "p95": 8.23,
+      "mean_ci95": [
+        4.1972,
+        6.3496
+      ],
+      "n": 50,
+      "valid": 50,
+      "changed": 0
+    }
+  }
+}

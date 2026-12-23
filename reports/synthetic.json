@@ -1,0 +1,1305 @@
+[
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [],
+  "bans": [
+   "dazzle"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [],
+  "bans": [
+   "juggernaut",
+   "primal_beast"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [],
+  "bans": [
+   "earthshaker",
+   "rubick",
+   "tusk"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [],
+  "bans": [
+   "templar_assassin",
+   "zuus",
+   "weaver",
+   "dark_seer"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [],
+  "bans": [
+   "elder_titan",
+   "nevermore",
+   "ringmaster",
+   "gyrocopter",
+   "lion"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [
+   "tiny"
+  ],
+  "bans": [
+   "warlock",
+   "bristleback",
+   "dark_seer",
+   "bounty_hunter",
+   "storm_spirit",
+   "omniknight"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "tiny"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [
+   "antimage"
+  ],
+  "bans": [
+   "void_spirit"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "antimage"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [
+   "brewmaster"
+  ],
+  "bans": [
+   "keeper_of_the_light",
+   "magnataur"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "brewmaster"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [
+   "spectre"
+  ],
+  "bans": [
+   "pangolier",
+   "silencer",
+   "dark_willow"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [],
+  "enemies": [
+   "treant"
+  ],
+  "bans": [
+   "brewmaster",
+   "dawnbreaker",
+   "legion_commander",
+   "vengefulspirit"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "treant"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "ember_spirit"
+  ],
+  "enemies": [
+   "viper"
+  ],
+  "bans": [
+   "furion",
+   "sven",
+   "silencer",
+   "winter_wyvern",
+   "chaos_knight"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {
+   "hard_support": "ember_spirit"
+  },
+  "enemy_positions": {
+   "carry": "viper"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "abaddon"
+  ],
+  "enemies": [
+   "techies"
+  ],
+  "bans": [
+   "beastmaster",
+   "lone_druid",
+   "undying",
+   "meepo",
+   "ursa",
+   "phantom_assassin"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {
+   "carry": "abaddon"
+  },
+  "enemy_positions": {
+   "carry": "techies"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "zuus"
+  ],
+  "enemies": [
+   "undying"
+  ],
+  "bans": [
+   "crystal_maiden"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "snapfire"
+  ],
+  "enemies": [
+   "sven"
+  ],
+  "bans": [
+   "bane",
+   "venomancer"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {
+   "carry": "snapfire"
+  },
+  "enemy_positions": {
+   "carry": "sven"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "kez"
+  ],
+  "enemies": [
+   "night_stalker"
+  ],
+  "bans": [
+   "phantom_assassin",
+   "lion",
+   "oracle"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {
+   "carry": "kez"
+  },
+  "enemy_positions": {
+   "carry": "night_stalker"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "pangolier"
+  ],
+  "enemies": [
+   "shredder",
+   "disruptor"
+  ],
+  "bans": [
+   "skeleton_king",
+   "slardar",
+   "zuus",
+   "mars"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "shredder",
+   "hard_support": "disruptor"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "winter_wyvern"
+  ],
+  "enemies": [
+   "razor",
+   "puck"
+  ],
+  "bans": [
+   "skeleton_king",
+   "luna",
+   "silencer",
+   "gyrocopter",
+   "earth_spirit"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {
+   "carry": "winter_wyvern"
+  },
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "chen"
+  ],
+  "enemies": [
+   "bloodseeker",
+   "lone_druid"
+  ],
+  "bans": [
+   "riki",
+   "viper",
+   "zuus",
+   "terrorblade",
+   "undying",
+   "clinkz"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {
+   "carry": "chen"
+  },
+  "enemy_positions": {
+   "carry": "bloodseeker",
+   "hard_support": "lone_druid"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "dragon_knight"
+  ],
+  "enemies": [
+   "medusa",
+   "phantom_assassin"
+  ],
+  "bans": [
+   "slardar"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "medusa",
+   "hard_support": "phantom_assassin"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "vengefulspirit"
+  ],
+  "enemies": [
+   "naga_siren",
+   "spirit_breaker"
+  ],
+  "bans": [
+   "phantom_assassin",
+   "earth_spirit"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {
+   "carry": "vengefulspirit"
+  },
+  "enemy_positions": {
+   "carry": "naga_siren",
+   "hard_support": "spirit_breaker"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "juggernaut",
+   "ringmaster"
+  ],
+  "enemies": [
+   "snapfire",
+   "leshrac"
+  ],
+  "bans": [
+   "ursa",
+   "bloodseeker",
+   "crystal_maiden"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {
+   "hard_support": "juggernaut",
+   "mid": "ringmaster"
+  },
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "luna",
+   "axe"
+  ],
+  "enemies": [
+   "disruptor",
+   "abyssal_underlord"
+  ],
+  "bans": [
+   "tinker",
+   "skywrath_mage",
+   "tiny",
+   "nevermore"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "disruptor",
+   "hard_support": "abyssal_underlord"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "sniper",
+   "viper"
+  ],
+  "enemies": [
+   "tinker",
+   "elder_titan"
+  ],
+  "bans": [
+   "weaver",
+   "shredder",
+   "grimstroke",
+   "enchantress",
+   "primal_beast"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {
+   "carry": "sniper",
+   "hard_support": "viper"
+  },
+  "enemy_positions": {
+   "carry": "tinker",
+   "hard_support": "elder_titan"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "rubick",
+   "mars"
+  ],
+  "enemies": [
+   "pugna",
+   "kez"
+  ],
+  "bans": [
+   "earthshaker",
+   "broodmother",
+   "bane",
+   "pudge",
+   "drow_ranger",
+   "skywrath_mage"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {
+   "carry": "rubick",
+   "hard_support": "mars"
+  },
+  "enemy_positions": {
+   "carry": "pugna",
+   "hard_support": "kez"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "rubick",
+   "largo"
+  ],
+  "enemies": [
+   "lina",
+   "leshrac"
+  ],
+  "bans": [
+   "pudge"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "nevermore",
+   "lycan"
+  ],
+  "enemies": [
+   "kunkka",
+   "chaos_knight",
+   "dawnbreaker"
+  ],
+  "bans": [
+   "viper",
+   "phoenix"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {
+   "hard_support": "nevermore",
+   "mid": "lycan"
+  },
+  "enemy_positions": {
+   "carry": "kunkka",
+   "hard_support": "chaos_knight",
+   "mid": "dawnbreaker"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "dawnbreaker",
+   "axe"
+  ],
+  "enemies": [
+   "dark_willow",
+   "morphling",
+   "arc_warden"
+  ],
+  "bans": [
+   "nyx_assassin",
+   "oracle",
+   "doom_bringer"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {
+   "carry": "dawnbreaker",
+   "mid": "axe"
+  },
+  "enemy_positions": {
+   "carry": "dark_willow",
+   "hard_support": "morphling",
+   "mid": "arc_warden"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "tusk",
+   "kez"
+  ],
+  "enemies": [
+   "dragon_knight",
+   "medusa",
+   "templar_assassin"
+  ],
+  "bans": [
+   "ancient_apparition",
+   "legion_commander",
+   "terrorblade",
+   "monkey_king"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "dragon_knight",
+   "hard_support": "medusa",
+   "mid": "templar_assassin"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "clinkz",
+   "winter_wyvern"
+  ],
+  "enemies": [
+   "chaos_knight",
+   "hoodwink",
+   "terrorblade"
+  ],
+  "bans": [
+   "snapfire",
+   "jakiro",
+   "tusk",
+   "earthshaker",
+   "dark_seer"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {
+   "carry": "clinkz",
+   "hard_support": "winter_wyvern"
+  },
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "invoker",
+   "jakiro"
+  ],
+  "enemies": [
+   "arc_warden",
+   "brewmaster",
+   "chen"
+  ],
+  "bans": [
+   "phantom_assassin",
+   "kunkka",
+   "juggernaut",
+   "axe",
+   "hoodwink",
+   "antimage"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {
+   "carry": "invoker",
+   "hard_support": "jakiro"
+  },
+  "enemy_positions": {
+   "carry": "arc_warden",
+   "hard_support": "brewmaster",
+   "mid": "chen"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "dragon_knight",
+   "silencer",
+   "tidehunter"
+  ],
+  "enemies": [
+   "meepo",
+   "phantom_lancer",
+   "ancient_apparition"
+  ],
+  "bans": [
+   "death_prophet"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "meepo",
+   "hard_support": "phantom_lancer",
+   "mid": "ancient_apparition"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "sniper",
+   "largo",
+   "phantom_assassin"
+  ],
+  "enemies": [
+   "sven",
+   "earthshaker",
+   "night_stalker"
+  ],
+  "bans": [
+   "shadow_shaman",
+   "pangolier"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {
+   "carry": "sniper",
+   "mid": "largo",
+   "offlane": "phantom_assassin"
+  },
+  "enemy_positions": {
+   "carry": "sven",
+   "hard_support": "earthshaker",
+   "mid": "night_stalker"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "undying",
+   "naga_siren",
+   "lina"
+  ],
+  "enemies": [
+   "pugna",
+   "tusk",
+   "witch_doctor"
+  ],
+  "bans": [
+   "lone_druid",
+   "lich",
+   "ogre_magi"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {
+   "carry": "undying",
+   "hard_support": "naga_siren",
+   "offlane": "lina"
+  },
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "invoker",
+   "sniper",
+   "queenofpain"
+  ],
+  "enemies": [
+   "centaur",
+   "abyssal_underlord",
+   "doom_bringer"
+  ],
+  "bans": [
+   "phantom_assassin",
+   "skywrath_mage",
+   "chen",
+   "tusk"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "centaur",
+   "hard_support": "abyssal_underlord",
+   "mid": "doom_bringer"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "marci",
+   "kez",
+   "bloodseeker"
+  ],
+  "enemies": [
+   "medusa",
+   "ogre_magi",
+   "undying"
+  ],
+  "bans": [
+   "riki",
+   "naga_siren",
+   "lycan",
+   "life_stealer",
+   "bounty_hunter"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {
+   "carry": "marci",
+   "hard_support": "kez",
+   "mid": "bloodseeker"
+  },
+  "enemy_positions": {
+   "carry": "medusa",
+   "hard_support": "ogre_magi",
+   "mid": "undying"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "bane",
+   "morphling",
+   "weaver"
+  ],
+  "enemies": [
+   "monkey_king",
+   "dawnbreaker",
+   "grimstroke",
+   "crystal_maiden"
+  ],
+  "bans": [
+   "silencer",
+   "snapfire",
+   "lich",
+   "shadow_demon",
+   "luna",
+   "ursa"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {
+   "hard_support": "bane",
+   "mid": "morphling",
+   "offlane": "weaver"
+  },
+  "enemy_positions": {
+   "carry": "monkey_king",
+   "hard_support": "dawnbreaker",
+   "mid": "grimstroke",
+   "offlane": "crystal_maiden"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "life_stealer",
+   "storm_spirit",
+   "necrolyte"
+  ],
+  "enemies": [
+   "enigma",
+   "death_prophet",
+   "mars",
+   "legion_commander"
+  ],
+  "bans": [
+   "disruptor"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "earth_spirit",
+   "faceless_void",
+   "kez"
+  ],
+  "enemies": [
+   "pugna",
+   "spectre",
+   "skeleton_king",
+   "storm_spirit"
+  ],
+  "bans": [
+   "ancient_apparition",
+   "oracle"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {
+   "carry": "earth_spirit",
+   "hard_support": "faceless_void",
+   "offlane": "kez"
+  },
+  "enemy_positions": {
+   "carry": "pugna",
+   "hard_support": "spectre",
+   "mid": "skeleton_king",
+   "offlane": "storm_spirit"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "rubick",
+   "spirit_breaker",
+   "antimage"
+  ],
+  "enemies": [
+   "mars",
+   "warlock",
+   "nyx_assassin",
+   "morphling"
+  ],
+  "bans": [
+   "gyrocopter",
+   "viper",
+   "puck"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {
+   "carry": "rubick",
+   "hard_support": "spirit_breaker",
+   "mid": "antimage"
+  },
+  "enemy_positions": {
+   "carry": "mars",
+   "hard_support": "warlock",
+   "mid": "nyx_assassin",
+   "offlane": "morphling"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "medusa",
+   "death_prophet",
+   "furion"
+  ],
+  "enemies": [
+   "brewmaster",
+   "largo",
+   "ursa",
+   "dragon_knight"
+  ],
+  "bans": [
+   "mirana",
+   "ember_spirit",
+   "huskar",
+   "witch_doctor"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "brewmaster",
+   "hard_support": "largo",
+   "mid": "ursa",
+   "offlane": "dragon_knight"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "disruptor",
+   "templar_assassin",
+   "jakiro",
+   "luna"
+  ],
+  "enemies": [
+   "drow_ranger",
+   "lone_druid",
+   "zuus",
+   "wisp"
+  ],
+  "bans": [
+   "brewmaster",
+   "treant",
+   "juggernaut",
+   "shadow_shaman",
+   "bounty_hunter"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {
+   "hard_support": "disruptor",
+   "mid": "templar_assassin",
+   "offlane": "jakiro",
+   "soft_support": "luna"
+  },
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "sand_king",
+   "gyrocopter",
+   "omniknight",
+   "kunkka"
+  ],
+  "enemies": [
+   "bane",
+   "razor",
+   "troll_warlord",
+   "treant"
+  ],
+  "bans": [
+   "luna",
+   "obsidian_destroyer",
+   "weaver",
+   "axe",
+   "sven",
+   "techies"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {
+   "carry": "sand_king",
+   "mid": "gyrocopter",
+   "offlane": "omniknight",
+   "soft_support": "kunkka"
+  },
+  "enemy_positions": {
+   "carry": "bane",
+   "hard_support": "razor",
+   "mid": "troll_warlord",
+   "offlane": "treant"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "weaver",
+   "furion",
+   "omniknight",
+   "tiny"
+  ],
+  "enemies": [
+   "kez",
+   "bane",
+   "monkey_king",
+   "bloodseeker"
+  ],
+  "bans": [
+   "storm_spirit"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "kez",
+   "hard_support": "bane",
+   "mid": "monkey_king",
+   "offlane": "bloodseeker"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "magnataur",
+   "largo",
+   "shadow_demon",
+   "silencer"
+  ],
+  "enemies": [
+   "sniper",
+   "omniknight",
+   "slark",
+   "lich"
+  ],
+  "bans": [
+   "vengefulspirit",
+   "earth_spirit"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {
+   "carry": "magnataur",
+   "hard_support": "largo",
+   "mid": "shadow_demon",
+   "soft_support": "silencer"
+  },
+  "enemy_positions": {
+   "carry": "sniper",
+   "hard_support": "omniknight",
+   "mid": "slark",
+   "offlane": "lich"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "abyssal_underlord",
+   "clinkz",
+   "riki",
+   "dawnbreaker"
+  ],
+  "enemies": [
+   "oracle",
+   "arc_warden",
+   "keeper_of_the_light",
+   "windrunner"
+  ],
+  "bans": [
+   "terrorblade",
+   "razor",
+   "doom_bringer"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {
+   "carry": "abyssal_underlord",
+   "hard_support": "clinkz",
+   "mid": "riki",
+   "offlane": "dawnbreaker"
+  },
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "bounty_hunter",
+   "axe",
+   "viper",
+   "spirit_breaker"
+  ],
+  "enemies": [
+   "nevermore",
+   "weaver",
+   "muerta",
+   "winter_wyvern",
+   "templar_assassin"
+  ],
+  "bans": [
+   "slark",
+   "brewmaster",
+   "sniper",
+   "undying"
+  ],
+  "method": "draft_score",
+  "target_role": "carry",
+  "ally_positions": {},
+  "enemy_positions": {
+   "carry": "nevermore",
+   "hard_support": "weaver",
+   "mid": "muerta",
+   "offlane": "winter_wyvern",
+   "soft_support": "templar_assassin"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "primal_beast",
+   "ancient_apparition",
+   "slark",
+   "sand_king"
+  ],
+  "enemies": [
+   "void_spirit",
+   "rubick",
+   "pudge",
+   "razor",
+   "obsidian_destroyer"
+  ],
+  "bans": [
+   "lone_druid",
+   "juggernaut",
+   "treant",
+   "chen",
+   "nyx_assassin"
+  ],
+  "method": "draft_score",
+  "target_role": "hard_support",
+  "ally_positions": {
+   "carry": "primal_beast",
+   "mid": "ancient_apparition",
+   "offlane": "slark",
+   "soft_support": "sand_king"
+  },
+  "enemy_positions": {
+   "carry": "void_spirit",
+   "hard_support": "rubick",
+   "mid": "pudge",
+   "offlane": "razor",
+   "soft_support": "obsidian_destroyer"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "bounty_hunter",
+   "slardar",
+   "sand_king",
+   "templar_assassin"
+  ],
+  "enemies": [
+   "legion_commander",
+   "dark_willow",
+   "phantom_assassin",
+   "bristleback",
+   "bane"
+  ],
+  "bans": [
+   "pangolier",
+   "jakiro",
+   "crystal_maiden",
+   "viper",
+   "enchantress",
+   "weaver"
+  ],
+  "method": "draft_score",
+  "target_role": "mid",
+  "ally_positions": {
+   "carry": "bounty_hunter",
+   "hard_support": "slardar",
+   "offlane": "sand_king",
+   "soft_support": "templar_assassin"
+  },
+  "enemy_positions": {
+   "carry": "legion_commander",
+   "hard_support": "dark_willow",
+   "mid": "phantom_assassin",
+   "offlane": "bristleback",
+   "soft_support": "bane"
+  },
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "lich",
+   "dazzle",
+   "monkey_king",
+   "grimstroke"
+  ],
+  "enemies": [
+   "tidehunter",
+   "centaur",
+   "broodmother",
+   "earth_spirit",
+   "enchantress"
+  ],
+  "bans": [
+   "luna"
+  ],
+  "method": "draft_score",
+  "target_role": "offlane",
+  "ally_positions": {},
+  "enemy_positions": {},
+  "analysis_mode": "auto"
+ },
+ {
+  "patch": "7.42a",
+  "allies": [
+   "silencer",
+   "tidehunter",
+   "treant",
+   "shadow_shaman"
+  ],
+  "enemies": [
+   "tinker",
+   "abyssal_underlord",
+   "tusk",
+   "disruptor",
+   "lina"
+  ],
+  "bans": [
+   "lycan",
+   "meepo"
+  ],
+  "method": "draft_score",
+  "target_role": "soft_support",
+  "ally_positions": {
+   "carry": "silencer",
+   "hard_support": "tidehunter",
+   "mid": "treant",
+   "offlane": "shadow_shaman"
+  },
+  "enemy_positions": {
+   "carry": "tinker",
+   "hard_support": "abyssal_underlord",
+   "mid": "tusk",
+   "offlane": "disruptor",
+   "soft_support": "lina"
+  },
+  "analysis_mode": "auto"
+ }
+]

@@ -1,7 +1,6 @@
 """Two independent tool-using reviewers over evidence from a single draft."""
 import json
-import os
-from pathlib import Path
+from draft.config import settings
 
 import httpx
 from pydantic import BaseModel, Field
@@ -24,16 +23,6 @@ class Review(BaseModel):
     explanations: list[Explanation] = Field(default_factory=list)
 
 
-def settings():
-    values = {}
-    root = Path(__file__).resolve().parents[1]
-    for path in (root / ".env", root / "env"):
-        if path.is_file():
-            for line in path.read_text().splitlines():
-                key, _, value = line.strip().removeprefix("export ").partition("=")
-                if key.strip() in {"LLM_API_KEY", "LLM_BASE_URL", "LLM_MODEL"}:
-                    values[key.strip()] = value.strip().strip("\"'")
-    return {**values, **os.environ}
 
 
 async def review_agent(client, cfg, agent, tools, context):
@@ -95,7 +84,7 @@ async def review_agent(client, cfg, agent, tools, context):
     return Review(agent=agent, mode=mode, calls=calls, findings=fallback)
 
 
-async def analyze(draft, ranking, builds):
+async def analyze(draft, ranking, builds, *, local=False):
     picks = ranking.recommendations
     if not picks:
         return []
@@ -107,8 +96,12 @@ async def analyze(draft, ranking, builds):
                 f"{pick.hero} · {part.source} · вес {part.weight:.1%}, оценка {part.value:.3f} · {fact}" for fact in part.evidence)
         items.extend(facts(pick.hero, builds[pick.hero]))
     context = {"draft": draft.model_dump(), "finalists": [p.hero for p in picks]}
-    cfg = settings()
-    async with httpx.AsyncClient(timeout=15) as client:
+    cfg = {} if local else settings()
+    if local:
+        item_review=Review(agent="Советник по предметам",mode="rules",calls=[],findings=items)
+        final=Review(agent="Финальный агент",mode="rules",calls=[],findings=[f for group in evidence.values() for f in group]+items)
+        return [item_review,final]
+    async with httpx.AsyncClient(timeout=15,trust_env=False) as client:
         item_review = await review_agent(client, cfg, "Советник по предметам",
                                          {"inspect_purchases_and_rules": items}, context)
         evidence["inspect_item_advice"] = item_review.findings

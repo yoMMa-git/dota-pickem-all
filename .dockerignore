@@ -1,0 +1,8 @@
+*
+!requirements.lock
+!draft/**
+!data/**
+!static/**
+!main.py
+!ui.html
+**/__pycache__

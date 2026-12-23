@@ -229,3 +229,4 @@ __marimo__/
 # Local development tools
 /.codex/
 /.agents/
+/reports/live/

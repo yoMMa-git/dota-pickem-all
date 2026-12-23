@@ -173,6 +173,7 @@ function renderLanes(data) {
 
 function showResults(data) {
   renderLanes(data);
+  showDecision(data);
   const cards = byId('cards');
   cards.replaceChildren();
   byId('version').textContent = data.data_version + ' · Правила ' + data.rules_version;
@@ -190,6 +191,12 @@ function showResults(data) {
     }
     body.append(node('span', 'Место ' + pick.rank, 'rank'), node('h3', catalog[pick.hero].name),
       node('p', 'Балл ' + pick.score.toFixed(3) + ' · ' + pick.wins + ' побед из ' + pick.games + ' (все позиции)'), detail);
+    const explanation = data.rationale[pick.hero];
+    if (explanation) {
+      body.append(node('p', explanation.reason));
+      for (const risk of explanation.risks) body.append(node('p', 'Риск · ' + risk));
+      for (const option of explanation.alternatives) body.append(node('small', option));
+    }
     const build = data.builds[pick.hero];
     if (build) {
       const equipment = node('details');
@@ -242,11 +249,11 @@ async function analyze() {
   byId('status').textContent = 'Идёт анализ драфта…';
   try {
     const response = await fetch('/analysis', {method: 'POST', headers: {'Content-Type':'application/json'},
-      body: JSON.stringify({patch: '7.42a', target_role: byId('role').value, allies: Object.values(positions.allies), enemies: Object.values(positions.enemies), bans: [...bans], ally_positions: positions.allies, enemy_positions: positions.enemies})});
+      body: JSON.stringify({patch: '7.42a', analysis_mode: byId('mode').value, target_role: byId('role').value, allies: Object.values(positions.allies), enemies: Object.values(positions.enemies), bans: [...bans], ally_positions: positions.allies, enemy_positions: positions.enemies})});
     if (!response.ok) throw Error('Не удалось разобрать драфт. Повторите запрос.');
     const data = await response.json();
     if (request !== generation) return;
-    byId('status').textContent = data.recommendations.length ? '' : 'Для следующего пика свободных кандидатов на этой позиции нет.';
+    byId('status').textContent = data.recommendations.length ? '' : data.reason || 'Для следующего пика свободных кандидатов на этой позиции нет.';
     showResults(data);
   } catch (error) {
     if (request === generation) byId('status').textContent = error.message;
@@ -272,6 +279,7 @@ async function start() {
   byId('search').oninput = renderGallery;
   byId('attribute').onchange = renderGallery;
   byId('role').onchange = () => { invalidate(); selectSlot('allies', byId('role').value); };
+  byId('mode').onchange = invalidate;
   byId('analyze').onclick = analyze;
   byId('clear').onclick = () => {
     bans.clear();
@@ -285,3 +293,43 @@ async function start() {
   };
 }
 start();
+
+function showDecision(data) {
+  const panel = byId('decision');
+  const modes = {rules:'Локальные правила', single_agent:'Один агент', multi_agent:'Совет агентов'};
+  const names = {MetaAgent:'Мета', SynergyAgent:'Синергия', CounterpickAgent:'Контрпики',
+    StrategyAgent:'Стратегия', CriticAgent:'Критик', ArbiterAgent:'Арбитр', ItemAgent:'Предметы',
+    ExplanationAgent:'Объяснения', SingleAgent:'Универсальный агент'};
+  const kinds = {PROPOSAL:'Предложение', OBJECTION:'Возражение', REQUEST:'Запрос пересмотра',
+    REVISION:'Пересмотр', DECISION:'Решение', EVIDENCE:'Обоснование'};
+  panel.replaceChildren(node('strong', modes[data.actual_mode] + ' · ' + (data.elapsed_ms / 1000).toFixed(2) + ' с'));
+  if (data.fallback) panel.append(node('p', ({
+    model_not_configured:'Модель не настроена.', timeout:'Истекло время ожидания модели.',
+    no_proposals:'Нет проверенных предложений.'
+  })[data.fallback] || 'Ответ модели не прошёл проверку. Показан локальный расчёт.'));
+  if (data.team.strengths.length) panel.append(node('p', 'В команде есть ' + data.team.strengths.join(', ') + '.'));
+  if (data.team.gaps.length) panel.append(node('p', 'Проверьте при выборе героя — ' + data.team.gaps.join(', ') + '. Эти функции пока не подтверждены у союзников.'));
+  const detail = node('details');
+  detail.append(node('summary','Как принималось решение'),node('h3','Предварительный рейтинг'));
+  const list = node('ol');
+  for (const p of data.preliminary) list.append(node('li',catalog[p.hero].name + ' · ' + p.score.toFixed(3)));
+  detail.append(list);
+  for (const m of data.messages) {
+    const recipient = names[m.recipient] ? ' → ' + names[m.recipient] : '';
+    detail.append(node('strong',kinds[m.kind] + ' · ' + names[m.sender] + recipient + ' · ' + catalog[m.choice.hero].name));
+    for (const ref of m.choice.references) {
+      const fact = data.facts[ref];
+      detail.append(node('p',fact.text),node('small',ref + ' · ' + fact.source + ' · ' + fact.version));
+    }
+  }
+  for (const change of data.changes) detail.append(node('p',catalog[change.hero].name + ' · ' + change.before + ' → ' + (change.after || 'вне тройки')));
+  for (const agent of data.agents) {
+    const trace = node('details');
+    trace.append(node('summary',names[agent.agent] + ' · ' + ({ok:'готово',unknown:'мало данных',error:'ответ отклонён'})[agent.status]),
+      node('small','Запросы к модели — ' + agent.trace.requests + ' · ' + agent.trace.elapsed_ms + ' мс'),
+      node('small','По запросу модели — ' + (agent.trace.requested_tools.join(', ') || 'нет')),
+      node('small','Все обращения к данным — ' + agent.trace.actions.join(' · ')));
+    detail.append(trace);
+  }
+  panel.append(detail);
+}

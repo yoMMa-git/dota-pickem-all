@@ -8,6 +8,7 @@
 <div class="intro"><div><h1>Студия драфта</h1><p>Соберите составы и подберите героя на свою позицию.</p></div></div>
 <div class="layout"><aside class="panel board"><div class="panel-head"><h2>Ваш драфт</h2><button id="clear" class="link">Сбросить</button></div>
 <div id="lineups"></div><div class="board-actions"><label class="role">Позиция следующего пика<select id="role"><option value="carry">Керри</option><option value="mid">Мид</option><option value="offlane">Офлейн</option><option value="soft_support">Четвёрка</option><option value="hard_support">Пятёрка</option></select></label>
+<label class="role">Режим<select id="mode"><option value="auto">Автоматически</option><option value="rules">Локальные правила</option><option value="single_agent">Один агент</option><option value="multi_agent">Совет агентов</option></select></label>
 <button id="analyze" class="primary">Разобрать драфт <span aria-hidden="true">→</span></button></div><p id="status" role="status"></p></aside><section class="library panel" aria-labelledby="galleryTitle">
 <div class="panel-head"><h2 id="galleryTitle">Герои</h2><span id="count"></span></div>
 <div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск героя" aria-label="Поиск героя" autocomplete="off"></label>
@@ -15,5 +16,5 @@
 <p id="destination" aria-live="polite"></p>
 <div id="gallery" aria-label="Портреты героев"></div></section>
 </div>
-<section id="results" hidden><h2>Рекомендации</h2><p id="version"></p><div id="cards"></div><div id="lanes"></div><div id="reviews"></div></section></main>
+<section id="results" hidden><h2>Рекомендации</h2><p id="version"></p><div id="decision"></div><div id="cards"></div><div id="lanes"></div><div id="reviews"></div></section></main>
 </body></html>

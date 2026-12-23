@@ -11,3 +11,9 @@
 .role-pick[aria-pressed=true],.ban-row [aria-pressed=true]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.remove-pick{position:absolute;z-index:2;right:2px;top:24px;border:0;border-radius:4px;background:#111d;color:white}.ban-row,.board-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ban-row{grid-column:1/-1}.ban-row button{border:1px solid var(--line);border-radius:5px;background:#242a30;padding:4px 8px}.board-actions{justify-content:space-between}.board-actions .role{flex-direction:row;align-items:center;gap:8px}.board-actions .primary{max-width:230px;margin:0}#destination{color:var(--gold);font-size:.9rem}.team-panel .group-title{display:flex;margin-bottom:8px}.library #gallery{max-height:490px}
 @media(max-width:850px){.board #lineups{grid-template-columns:1fr}}
 @media(max-width:520px){.slot-role,.slot-name{padding:3px;font-size:.67rem}.team-panel{padding:7px}.team-slots{gap:3px}.board-actions .primary{max-width:none}}
+#decision{margin:16px 0 24px;line-height:1.55;overflow-wrap:anywhere}
+#decision details{margin:12px 0;padding:14px;border:1px solid #334055;border-radius:10px}
+#decision summary{cursor:pointer;color:#86e2cd}
+#decision small{display:block;margin-bottom:14px}
+#decision p{margin:6px 0}
+.card-body{overflow-wrap:anywhere}

@@ -1,5 +1,5 @@
 {
-  "version": "7.42a-r1",
+  "version": "7.42a-r2",
   "ability_tags": {
     "mana_loss": [
       "antimage_mana_break",
@@ -74,6 +74,25 @@
       "abaddon_aphotic_shield",
       "legion_commander_press_the_attack",
       "oracle_false_promise"
+    ],
+    "evasion": [
+      "phantom_assassin_immaterial"
+    ],
+    "summons": [
+      "lycan_summon_wolves"
+    ],
+    "silence": [
+      "silencer_global_silence"
+    ],
+    "blink": [
+      "antimage_blink"
+    ],
+    "magic": [
+      "ancient_apparition_chilling_touch"
+    ],
+    "resist": [
+      "antimage_counterspell",
+      "juggernaut_blade_fury"
     ]
   },
   "item_tags": {
@@ -108,6 +127,9 @@
     "hold": [
       "rod_of_atos",
       "sheepstick"
+    ],
+    "pierce": [
+      "monkey_king_bar"
     ]
   },
   "rules": [
@@ -116,7 +138,9 @@
       "kind": "versus",
       "effect": "mana_loss",
       "target": "mana_defense",
-      "condition": "Потеря маны ослабляет защиту, пока удаётся применять источник выжигания или откачки."
+      "condition": "Потеря маны ослабляет защиту, пока удаётся применять источник выжигания или откачки.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "execute",
@@ -124,63 +148,116 @@
       "effect": "execute",
       "target": "death_save",
       "condition": "Казнь проходит через этот эффект спасения только при достижении порога здоровья цели.",
-      "source": "https://liquipedia.net/dota2/Axe"
+      "source": "https://liquipedia.net/dota2/Axe",
+      "patch": "7.42a"
     },
     {
       "id": "vision",
       "kind": "versus",
       "effect": "reveal",
       "target": "invisibility",
-      "condition": "Обнаружение действует при попадании эффекта на цель или пока она в зоне обзора."
+      "condition": "Обнаружение действует при попадании эффекта на цель или пока она в зоне обзора.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "illusions",
       "kind": "versus",
       "effect": "area_damage",
       "target": "illusions",
-      "condition": "Урон задевает несколько иллюзий, когда они находятся в области действия."
+      "condition": "Урон задевает несколько иллюзий, когда они находятся в области действия.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "recovery",
       "kind": "versus",
       "effect": "heal_reduction",
       "target": "heal",
-      "condition": "Для снижения восстановления эффект должен действовать на получателя лечения."
+      "condition": "Для снижения восстановления эффект должен действовать на получателя лечения.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "setup",
       "kind": "with",
       "effect": "hold",
       "target": "delayed_hit",
-      "condition": "Союзники должны совместить удержание цели с попаданием отложенной способности."
+      "condition": "Союзники должны совместить удержание цели с попаданием отложенной способности.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "cleanse_basic",
       "kind": "versus",
       "effect": "ally_basic_dispel",
       "target": "basic_debuff",
-      "condition": "Базовое развеивание снимает эффект с выбранного союзника после наложения."
+      "condition": "Базовое развеивание снимает эффект с выбранного союзника после наложения.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "self_cleanse",
       "kind": "versus",
       "effect": "self_basic_dispel",
       "target": "basic_debuff",
-      "condition": "Предмет снимает эффект только с владельца, если тот может его активировать."
+      "condition": "Предмет снимает эффект только с владельца, если тот может его активировать.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "strong_cleanse",
       "kind": "versus",
       "effect": "ally_strong_dispel",
       "target": "strong_debuff",
-      "condition": "Заклинатель должен иметь возможность применить сильное развеивание к союзнику."
+      "condition": "Заклинатель должен иметь возможность применить сильное развеивание к союзнику.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     },
     {
       "id": "strong_basic",
       "kind": "versus",
       "effect": "ally_strong_dispel",
       "target": "basic_debuff",
-      "condition": "Сильное развеивание доступно и применяется к союзнику после наложения эффекта."
+      "condition": "Сильное развеивание доступно и применяется к союзнику после наложения эффекта.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
+    },
+    {
+      "id": "evasion",
+      "kind": "versus",
+      "effect": "pierce",
+      "target": "evasion",
+      "condition": "Удары владельца Monkey King Bar имеют шанс пройти сквозь уклонение.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
+    },
+    {
+      "id": "summons",
+      "kind": "versus",
+      "effect": "area_damage",
+      "target": "summons",
+      "condition": "Массовый урон полезен, если волки находятся в области поражения.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
+    },
+    {
+      "id": "blink",
+      "kind": "versus",
+      "effect": "silence",
+      "target": "blink",
+      "condition": "Запрет заклинаний мешает применить Blink, пока действует и не снят.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
+    },
+    {
+      "id": "magic",
+      "kind": "versus",
+      "effect": "resist",
+      "target": "magic",
+      "condition": "Магический урон снижается при активном сопротивлении. Для Blade Fury важен момент включения.",
+      "source": "OpenDota constants / catalog-7.42a.json",
+      "patch": "7.42a"
     }
   ],
   "item_constraints": {

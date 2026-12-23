@@ -1,0 +1,2360 @@
+[
+ {
+  "actual_mode": "single_agent",
+  "fallback": null,
+  "elapsed_ms": 4710.14,
+  "changes": [],
+  "messages": [
+   {
+    "id": "m1",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f4"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m2",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f14"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m3",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f17"
+     ],
+     "target": "",
+     "risks": []
+    }
+   }
+  ],
+  "data_version": "7.42a-bf260417e3cb",
+  "repeat": 0,
+  "requested": "single_agent",
+  "model": "muse-glimmer-1.5:latest",
+  "picks": [
+   "spectre",
+   "sven",
+   "troll_warlord"
+  ],
+  "agents": [
+   [
+    "SingleAgent",
+    "ok",
+    3661
+   ]
+  ],
+  "facts": {
+   "f4": {
+    "id": "f4",
+    "hero": "spectre",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 12/18 побед, ожидание 48.0%, поправка +4.93 п.п.",
+    "value": 0.549317426138978,
+    "available": true
+   },
+   "f14": {
+    "id": "f14",
+    "hero": "sven",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota / 7.42a-r2",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_ability_interactions",
+    "sample": null,
+    "text": "Преимущество · sven: Great Cleave → phantom_lancer: Juxtapose. Урон задевает несколько иллюзий, когда они находятся в области действия. [OpenDota constants / catalog-7.42a.json]",
+    "value": 0.6799999999999999,
+    "available": true
+   },
+   "f17": {
+    "id": "f17",
+    "hero": "troll_warlord",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 31015,
+    "text": "16791/31015 побед на carry, после сглаживания 54.1%.",
+    "value": 0.5413166406367862,
+    "available": true
+   }
+  }
+ },
+ {
+  "actual_mode": "multi_agent",
+  "fallback": null,
+  "elapsed_ms": 34675.4,
+  "changes": [
+   {
+    "hero": "spectre",
+    "before": 1,
+    "after": 2
+   },
+   {
+    "hero": "sven",
+    "before": 2,
+    "after": 1
+   }
+  ],
+  "messages": [
+   {
+    "id": "m1",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f1"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m2",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f3"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m3",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m4",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f22"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m5",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "faceless_void",
+     "references": [
+      "f30"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m6",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "muerta",
+     "references": [
+      "f28"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m7",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f31"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m8",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f36"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m9",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "medusa",
+     "references": [
+      "f46"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m10",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f61"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m11",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f63"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m12",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f65"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m13",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f36"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m14",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f31"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m15",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m16",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f81"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m17",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f83"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m18",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f85"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m19",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f36"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m20",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f31"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m21",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   }
+  ],
+  "data_version": "7.42a-bf260417e3cb",
+  "repeat": 0,
+  "requested": "multi_agent",
+  "model": "muse-glimmer-1.5:latest",
+  "picks": [
+   "sven",
+   "spectre",
+   "troll_warlord"
+  ],
+  "agents": [
+   [
+    "MetaAgent",
+    "ok",
+    1977
+   ],
+   [
+    "SynergyAgent",
+    "ok",
+    1576
+   ],
+   [
+    "CounterpickAgent",
+    "ok",
+    1767
+   ],
+   [
+    "StrategyAgent",
+    "ok",
+    1724
+   ],
+   [
+    "CriticAgent",
+    "ok",
+    3965
+   ],
+   [
+    "ArbiterAgent",
+    "ok",
+    4026
+   ],
+   [
+    "ItemAgent",
+    "ok",
+    2383
+   ],
+   [
+    "ExplanationAgent",
+    "ok",
+    3402
+   ]
+  ],
+  "facts": {
+   "f1": {
+    "id": "f1",
+    "hero": "spectre",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 65694,
+    "text": "35959/65694 побед на carry, после сглаживания 54.7%.",
+    "value": 0.5473351399577416,
+    "available": true
+   },
+   "f3": {
+    "id": "f3",
+    "hero": "sven",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 95616,
+    "text": "49796/95616 побед на carry, после сглаживания 52.1%.",
+    "value": 0.5207806476844622,
+    "available": true
+   },
+   "f5": {
+    "id": "f5",
+    "hero": "troll_warlord",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 31015,
+    "text": "16791/31015 побед на carry, после сглаживания 54.1%.",
+    "value": 0.5413166406367862,
+    "available": true
+   },
+   "f22": {
+    "id": "f22",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 34/59 побед, ожидание 50.0%, поправка +4.13 п.п.",
+    "value": 0.5412632363203015,
+    "available": true
+   },
+   "f30": {
+    "id": "f30",
+    "hero": "faceless_void",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 26/48 побед, ожидание 48.6%, поправка +2.74 п.п.",
+    "value": 0.5273600359370392,
+    "available": true
+   },
+   "f28": {
+    "id": "f28",
+    "hero": "muerta",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 11/19 побед, ожидание 49.3%, поправка +2.38 п.п.",
+    "value": 0.5237833048541232,
+    "available": true
+   },
+   "f31": {
+    "id": "f31",
+    "hero": "spectre",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 12/18 побед, ожидание 48.0%, поправка +4.93 п.п.",
+    "value": 0.549317426138978,
+    "available": true
+   },
+   "f36": {
+    "id": "f36",
+    "hero": "sven",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota / 7.42a-r2",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_ability_interactions",
+    "sample": null,
+    "text": "Преимущество · sven: Great Cleave → phantom_lancer: Juxtapose. Урон задевает несколько иллюзий, когда они находятся в области действия. [OpenDota constants / catalog-7.42a.json]",
+    "value": 0.6799999999999999,
+    "available": true
+   },
+   "f46": {
+    "id": "f46",
+    "hero": "medusa",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 6/7 побед, ожидание 50.9%, поправка +4.27 п.п.",
+    "value": 0.5427116053422752,
+    "available": true
+   },
+   "f61": {
+    "id": "f61",
+    "hero": "spectre",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_composition",
+    "sample": null,
+    "text": "мобильность (spectre_shadow_step) защита (spectre_dispersion)",
+    "value": null,
+    "available": true
+   },
+   "f63": {
+    "id": "f63",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_composition",
+    "sample": null,
+    "text": "оглушение (sven_storm_bolt) контроль (sven_storm_bolt) массовый урон (sven_great_cleave)",
+    "value": null,
+    "available": true
+   },
+   "f65": {
+    "id": "f65",
+    "hero": "troll_warlord",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_composition",
+    "sample": null,
+    "text": "массовый урон (troll_warlord_whirling_axes_melee)",
+    "value": null,
+    "available": true
+   },
+   "f81": {
+    "id": "f81",
+    "hero": "sven",
+    "related": [],
+    "source": "STRATZ heroStats",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_item_build",
+    "sample": null,
+    "text": "sven · Старт: Quelling Blade, 202168 из 950381 наблюдений покупок этапа (STRATZ heroStats). sven · Обувь: Power Treads, 192240 из 285354 наблюдений покупок этапа (STRATZ heroStats). sven · Основные предметы: Echo Sabre, 224187 из 2050304 наблюдений покупок этапа (STRATZ heroStats).",
+    "value": null,
+    "available": true
+   },
+   "f83": {
+    "id": "f83",
+    "hero": "spectre",
+    "related": [],
+    "source": "STRATZ heroStats",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_item_build",
+    "sample": null,
+    "text": "spectre · Старт: Quelling Blade, 141909 из 694079 наблюдений покупок этапа (STRATZ heroStats). spectre · Обувь: Power Treads, 151120 из 197034 наблюдений покупок этапа (STRATZ heroStats). spectre · Основные предметы: Yasha, 149832 из 1168034 наблюдений покупок этапа (STRATZ heroStats).",
+    "value": null,
+    "available": true
+   },
+   "f85": {
+    "id": "f85",
+    "hero": "troll_warlord",
+    "related": [],
+    "source": "STRATZ heroStats",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_item_build",
+    "sample": null,
+    "text": "troll_warlord · Старт: Quelling Blade, 65121 из 315319 наблюдений покупок этапа (STRATZ heroStats). troll_warlord · Обувь: Power Treads, 38672 из 88901 наблюдений покупок этапа (STRATZ heroStats). troll_warlord · Основные предметы: Perseverance, 58676 из 541939 наблюдений покупок этапа (STRATZ heroStats).",
+    "value": null,
+    "available": true
+   }
+  }
+ },
+ {
+  "actual_mode": "single_agent",
+  "fallback": null,
+  "elapsed_ms": 1285.76,
+  "changes": [],
+  "messages": [
+   {
+    "id": "m1",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f4"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m2",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f11"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m3",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f19"
+     ],
+     "target": "",
+     "risks": []
+    }
+   }
+  ],
+  "data_version": "7.42a-bf260417e3cb",
+  "repeat": 1,
+  "requested": "single_agent",
+  "model": "muse-glimmer-1.5:latest",
+  "picks": [
+   "spectre",
+   "sven",
+   "troll_warlord"
+  ],
+  "agents": [
+   [
+    "SingleAgent",
+    "ok",
+    3612
+   ]
+  ],
+  "facts": {
+   "f4": {
+    "id": "f4",
+    "hero": "spectre",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 12/18 побед, ожидание 48.0%, поправка +4.93 п.п.",
+    "value": 0.549317426138978,
+    "available": true
+   },
+   "f11": {
+    "id": "f11",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 34/59 побед, ожидание 50.0%, поправка +4.13 п.п.",
+    "value": 0.5412632363203015,
+    "available": true
+   },
+   "f19": {
+    "id": "f19",
+    "hero": "troll_warlord",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 17/29 побед, ожидание 54.1%, поправка +1.67 п.п.",
+    "value": 0.5167221908046075,
+    "available": true
+   }
+  }
+ },
+ {
+  "actual_mode": "multi_agent",
+  "fallback": null,
+  "elapsed_ms": 31225.85,
+  "changes": [
+   {
+    "hero": "spectre",
+    "before": 1,
+    "after": 2
+   },
+   {
+    "hero": "sven",
+    "before": 2,
+    "after": 1
+   }
+  ],
+  "messages": [
+   {
+    "id": "m1",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f1"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m2",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f3"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m3",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m4",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f22"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m5",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "faceless_void",
+     "references": [
+      "f30"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m6",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "muerta",
+     "references": [
+      "f28"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m7",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f31"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m8",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "medusa",
+     "references": [
+      "f46"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m9",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f34"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m10",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f64"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m11",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f66"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m12",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "bloodseeker",
+     "references": [
+      "f70"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m13",
+    "kind": "OBJECTION",
+    "sender": "CriticAgent",
+    "recipient": "SynergyAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "faceless_void",
+     "references": [
+      "f58"
+     ],
+     "target": "SynergyAgent",
+     "risks": []
+    }
+   },
+   {
+    "id": "m14",
+    "kind": "REQUEST",
+    "sender": "CriticAgent",
+    "recipient": "SynergyAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "faceless_void",
+     "references": [
+      "f58"
+     ],
+     "target": "SynergyAgent",
+     "risks": []
+    }
+   },
+   {
+    "id": "m15",
+    "kind": "REVISION",
+    "sender": "SynergyAgent",
+    "recipient": "ArbiterAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f22"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m16",
+    "kind": "REVISION",
+    "sender": "SynergyAgent",
+    "recipient": "ArbiterAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "muerta",
+     "references": [
+      "f28"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m17",
+    "kind": "REVISION",
+    "sender": "SynergyAgent",
+    "recipient": "ArbiterAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f23"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m18",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f36"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m19",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f31"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m20",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m21",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f82"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m22",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f84"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m23",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f86"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m24",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f36"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m25",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f31"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m26",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   }
+  ],
+  "data_version": "7.42a-bf260417e3cb",
+  "repeat": 1,
+  "requested": "multi_agent",
+  "model": "muse-glimmer-1.5:latest",
+  "picks": [
+   "sven",
+   "spectre",
+   "troll_warlord"
+  ],
+  "agents": [
+   [
+    "MetaAgent",
+    "ok",
+    2029
+   ],
+   [
+    "SynergyAgent",
+    "ok",
+    1576
+   ],
+   [
+    "CounterpickAgent",
+    "ok",
+    1680
+   ],
+   [
+    "StrategyAgent",
+    "ok",
+    1767
+   ],
+   [
+    "CriticAgent",
+    "ok",
+    4109
+   ],
+   [
+    "SynergyAgent",
+    "ok",
+    2392
+   ],
+   [
+    "ArbiterAgent",
+    "ok",
+    4146
+   ],
+   [
+    "ItemAgent",
+    "ok",
+    2577
+   ],
+   [
+    "ExplanationAgent",
+    "ok",
+    3530
+   ]
+  ],
+  "facts": {
+   "f1": {
+    "id": "f1",
+    "hero": "spectre",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 65694,
+    "text": "35959/65694 побед на carry, после сглаживания 54.7%.",
+    "value": 0.5473351399577416,
+    "available": true
+   },
+   "f3": {
+    "id": "f3",
+    "hero": "sven",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 95616,
+    "text": "49796/95616 побед на carry, после сглаживания 52.1%.",
+    "value": 0.5207806476844622,
+    "available": true
+   },
+   "f5": {
+    "id": "f5",
+    "hero": "troll_warlord",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 31015,
+    "text": "16791/31015 побед на carry, после сглаживания 54.1%.",
+    "value": 0.5413166406367862,
+    "available": true
+   },
+   "f22": {
+    "id": "f22",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 34/59 побед, ожидание 50.0%, поправка +4.13 п.п.",
+    "value": 0.5412632363203015,
+    "available": true
+   },
+   "f30": {
+    "id": "f30",
+    "hero": "faceless_void",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 26/48 побед, ожидание 48.6%, поправка +2.74 п.п.",
+    "value": 0.5273600359370392,
+    "available": true
+   },
+   "f28": {
+    "id": "f28",
+    "hero": "muerta",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 11/19 побед, ожидание 49.3%, поправка +2.38 п.п.",
+    "value": 0.5237833048541232,
+    "available": true
+   },
+   "f31": {
+    "id": "f31",
+    "hero": "spectre",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 12/18 побед, ожидание 48.0%, поправка +4.93 п.п.",
+    "value": 0.549317426138978,
+    "available": true
+   },
+   "f46": {
+    "id": "f46",
+    "hero": "medusa",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 6/7 побед, ожидание 50.9%, поправка +4.27 п.п.",
+    "value": 0.5427116053422752,
+    "available": true
+   },
+   "f34": {
+    "id": "f34",
+    "hero": "sven",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 37/68 побед, ожидание 48.2%, поправка +3.56 п.п.",
+    "value": 0.535554859408062,
+    "available": true
+   },
+   "f64": {
+    "id": "f64",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_weaknesses",
+    "sample": null,
+    "text": "массовый урон (sven_great_cleave)",
+    "value": null,
+    "available": true
+   },
+   "f66": {
+    "id": "f66",
+    "hero": "troll_warlord",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_weaknesses",
+    "sample": null,
+    "text": "массовый урон (troll_warlord_whirling_axes_melee)",
+    "value": null,
+    "available": true
+   },
+   "f70": {
+    "id": "f70",
+    "hero": "bloodseeker",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_weaknesses",
+    "sample": null,
+    "text": "массовый урон (bloodseeker_blood_bath)",
+    "value": null,
+    "available": true
+   },
+   "f58": {
+    "id": "f58",
+    "hero": "faceless_void",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 10/26 побед, ожидание 46.8%, поправка -2.86 п.п.",
+    "value": 0.4714097118303119,
+    "available": true
+   },
+   "f23": {
+    "id": "f23",
+    "hero": "troll_warlord",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 17/29 побед, ожидание 54.1%, поправка +1.67 п.п.",
+    "value": 0.5167221908046075,
+    "available": true
+   },
+   "f36": {
+    "id": "f36",
+    "hero": "sven",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota / 7.42a-r2",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_ability_interactions",
+    "sample": null,
+    "text": "Преимущество · sven: Great Cleave → phantom_lancer: Juxtapose. Урон задевает несколько иллюзий, когда они находятся в области действия. [OpenDota constants / catalog-7.42a.json]",
+    "value": 0.6799999999999999,
+    "available": true
+   },
+   "f82": {
+    "id": "f82",
+    "hero": "sven",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_situational_items",
+    "sample": null,
+    "text": "sven · Battle Fury против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия. Для урона по группе нужна атака ближнего боя. sven · Maelstrom против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия.",
+    "value": null,
+    "available": true
+   },
+   "f84": {
+    "id": "f84",
+    "hero": "spectre",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_situational_items",
+    "sample": null,
+    "text": "spectre · Battle Fury против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия. Для урона по группе нужна атака ближнего боя. spectre · Radiance против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия.",
+    "value": null,
+    "available": true
+   },
+   "f86": {
+    "id": "f86",
+    "hero": "troll_warlord",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_situational_items",
+    "sample": null,
+    "text": "troll_warlord · Mjollnir против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия. troll_warlord · Maelstrom против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия.",
+    "value": null,
+    "available": true
+   }
+  }
+ },
+ {
+  "actual_mode": "single_agent",
+  "fallback": null,
+  "elapsed_ms": 1312.24,
+  "changes": [],
+  "messages": [
+   {
+    "id": "m1",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f4"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m2",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f11"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m3",
+    "kind": "DECISION",
+    "sender": "SingleAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f19"
+     ],
+     "target": "",
+     "risks": []
+    }
+   }
+  ],
+  "data_version": "7.42a-bf260417e3cb",
+  "repeat": 2,
+  "requested": "single_agent",
+  "model": "muse-glimmer-1.5:latest",
+  "picks": [
+   "spectre",
+   "sven",
+   "troll_warlord"
+  ],
+  "agents": [
+   [
+    "SingleAgent",
+    "ok",
+    3612
+   ]
+  ],
+  "facts": {
+   "f4": {
+    "id": "f4",
+    "hero": "spectre",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 12/18 побед, ожидание 48.0%, поправка +4.93 п.п.",
+    "value": 0.549317426138978,
+    "available": true
+   },
+   "f11": {
+    "id": "f11",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 34/59 побед, ожидание 50.0%, поправка +4.13 п.п.",
+    "value": 0.5412632363203015,
+    "available": true
+   },
+   "f19": {
+    "id": "f19",
+    "hero": "troll_warlord",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 17/29 побед, ожидание 54.1%, поправка +1.67 п.п.",
+    "value": 0.5167221908046075,
+    "available": true
+   }
+  }
+ },
+ {
+  "actual_mode": "multi_agent",
+  "fallback": null,
+  "elapsed_ms": 27745.19,
+  "changes": [
+   {
+    "hero": "spectre",
+    "before": 1,
+    "after": 2
+   },
+   {
+    "hero": "sven",
+    "before": 2,
+    "after": 1
+   }
+  ],
+  "messages": [
+   {
+    "id": "m1",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f1"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m2",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f3"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m3",
+    "kind": "PROPOSAL",
+    "sender": "MetaAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m4",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f22"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m5",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "faceless_void",
+     "references": [
+      "f30"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m6",
+    "kind": "PROPOSAL",
+    "sender": "SynergyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "muerta",
+     "references": [
+      "f28"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m7",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f31"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m8",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "medusa",
+     "references": [
+      "f46"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m9",
+    "kind": "PROPOSAL",
+    "sender": "CounterpickAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f34"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m10",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f64"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m11",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f66"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m12",
+    "kind": "PROPOSAL",
+    "sender": "StrategyAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "bloodseeker",
+     "references": [
+      "f70"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m13",
+    "kind": "OBJECTION",
+    "sender": "CriticAgent",
+    "recipient": "SynergyAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "faceless_void",
+     "references": [
+      "f58"
+     ],
+     "target": "SynergyAgent",
+     "risks": []
+    }
+   },
+   {
+    "id": "m14",
+    "kind": "REQUEST",
+    "sender": "CriticAgent",
+    "recipient": "SynergyAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "faceless_void",
+     "references": [
+      "f58"
+     ],
+     "target": "SynergyAgent",
+     "risks": []
+    }
+   },
+   {
+    "id": "m15",
+    "kind": "REVISION",
+    "sender": "SynergyAgent",
+    "recipient": "ArbiterAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f22"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m16",
+    "kind": "REVISION",
+    "sender": "SynergyAgent",
+    "recipient": "ArbiterAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "muerta",
+     "references": [
+      "f28"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m17",
+    "kind": "REVISION",
+    "sender": "SynergyAgent",
+    "recipient": "ArbiterAgent",
+    "parent": "m5",
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f23"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m18",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f36"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m19",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f1"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m20",
+    "kind": "DECISION",
+    "sender": "ArbiterAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m21",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f82"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m22",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f84"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m23",
+    "kind": "EVIDENCE",
+    "sender": "ItemAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f86"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m24",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "sven",
+     "references": [
+      "f36"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m25",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "spectre",
+     "references": [
+      "f1"
+     ],
+     "target": "",
+     "risks": []
+    }
+   },
+   {
+    "id": "m26",
+    "kind": "EVIDENCE",
+    "sender": "ExplanationAgent",
+    "recipient": "all",
+    "parent": null,
+    "choice": {
+     "hero": "troll_warlord",
+     "references": [
+      "f5"
+     ],
+     "target": "",
+     "risks": []
+    }
+   }
+  ],
+  "data_version": "7.42a-bf260417e3cb",
+  "repeat": 2,
+  "requested": "multi_agent",
+  "model": "muse-glimmer-1.5:latest",
+  "picks": [
+   "sven",
+   "spectre",
+   "troll_warlord"
+  ],
+  "agents": [
+   [
+    "MetaAgent",
+    "ok",
+    2029
+   ],
+   [
+    "SynergyAgent",
+    "ok",
+    1576
+   ],
+   [
+    "CounterpickAgent",
+    "ok",
+    1680
+   ],
+   [
+    "StrategyAgent",
+    "ok",
+    1767
+   ],
+   [
+    "CriticAgent",
+    "ok",
+    4077
+   ],
+   [
+    "SynergyAgent",
+    "ok",
+    2392
+   ],
+   [
+    "ArbiterAgent",
+    "ok",
+    4150
+   ],
+   [
+    "ItemAgent",
+    "ok",
+    2577
+   ],
+   [
+    "ExplanationAgent",
+    "ok",
+    3551
+   ]
+  ],
+  "facts": {
+   "f1": {
+    "id": "f1",
+    "hero": "spectre",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 65694,
+    "text": "35959/65694 побед на carry, после сглаживания 54.7%.",
+    "value": 0.5473351399577416,
+    "available": true
+   },
+   "f3": {
+    "id": "f3",
+    "hero": "sven",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 95616,
+    "text": "49796/95616 побед на carry, после сглаживания 52.1%.",
+    "value": 0.5207806476844622,
+    "available": true
+   },
+   "f5": {
+    "id": "f5",
+    "hero": "troll_warlord",
+    "related": [],
+    "source": "STRATZ",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_meta_stats",
+    "sample": 31015,
+    "text": "16791/31015 побед на carry, после сглаживания 54.1%.",
+    "value": 0.5413166406367862,
+    "available": true
+   },
+   "f22": {
+    "id": "f22",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 34/59 побед, ожидание 50.0%, поправка +4.13 п.п.",
+    "value": 0.5412632363203015,
+    "available": true
+   },
+   "f30": {
+    "id": "f30",
+    "hero": "faceless_void",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 26/48 побед, ожидание 48.6%, поправка +2.74 п.п.",
+    "value": 0.5273600359370392,
+    "available": true
+   },
+   "f28": {
+    "id": "f28",
+    "hero": "muerta",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 11/19 побед, ожидание 49.3%, поправка +2.38 п.п.",
+    "value": 0.5237833048541232,
+    "available": true
+   },
+   "f31": {
+    "id": "f31",
+    "hero": "spectre",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 12/18 побед, ожидание 48.0%, поправка +4.93 п.п.",
+    "value": 0.549317426138978,
+    "available": true
+   },
+   "f46": {
+    "id": "f46",
+    "hero": "medusa",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 6/7 побед, ожидание 50.9%, поправка +4.27 п.п.",
+    "value": 0.5427116053422752,
+    "available": true
+   },
+   "f34": {
+    "id": "f34",
+    "hero": "sven",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 37/68 побед, ожидание 48.2%, поправка +3.56 п.п.",
+    "value": 0.535554859408062,
+    "available": true
+   },
+   "f64": {
+    "id": "f64",
+    "hero": "sven",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_weaknesses",
+    "sample": null,
+    "text": "массовый урон (sven_great_cleave)",
+    "value": null,
+    "available": true
+   },
+   "f66": {
+    "id": "f66",
+    "hero": "troll_warlord",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_weaknesses",
+    "sample": null,
+    "text": "массовый урон (troll_warlord_whirling_axes_melee)",
+    "value": null,
+    "available": true
+   },
+   "f70": {
+    "id": "f70",
+    "hero": "bloodseeker",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_team_weaknesses",
+    "sample": null,
+    "text": "массовый урон (bloodseeker_blood_bath)",
+    "value": null,
+    "available": true
+   },
+   "f58": {
+    "id": "f58",
+    "hero": "faceless_void",
+    "related": [
+     "phantom_lancer"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_counter_stats",
+    "sample": null,
+    "text": "phantom_lancer: 10/26 побед, ожидание 46.8%, поправка -2.86 п.п.",
+    "value": 0.4714097118303119,
+    "available": true
+   },
+   "f23": {
+    "id": "f23",
+    "hero": "troll_warlord",
+    "related": [
+     "lion"
+    ],
+    "source": "OpenDota",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_synergies",
+    "sample": null,
+    "text": "lion: 17/29 побед, ожидание 54.1%, поправка +1.67 п.п.",
+    "value": 0.5167221908046075,
+    "available": true
+   },
+   "f36": {
+    "id": "f36",
+    "hero": "sven",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota / 7.42a-r2",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_ability_interactions",
+    "sample": null,
+    "text": "Преимущество · sven: Great Cleave → phantom_lancer: Juxtapose. Урон задевает несколько иллюзий, когда они находятся в области действия. [OpenDota constants / catalog-7.42a.json]",
+    "value": 0.6799999999999999,
+    "available": true
+   },
+   "f82": {
+    "id": "f82",
+    "hero": "sven",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_situational_items",
+    "sample": null,
+    "text": "sven · Battle Fury против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия. Для урона по группе нужна атака ближнего боя. sven · Maelstrom против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия.",
+    "value": null,
+    "available": true
+   },
+   "f84": {
+    "id": "f84",
+    "hero": "spectre",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_situational_items",
+    "sample": null,
+    "text": "spectre · Battle Fury против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия. Для урона по группе нужна атака ближнего боя. spectre · Radiance против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия.",
+    "value": null,
+    "available": true
+   },
+   "f86": {
+    "id": "f86",
+    "hero": "troll_warlord",
+    "related": [
+     "lion",
+     "phantom_lancer"
+    ],
+    "source": "OpenDota constants",
+    "version": "7.42a-bf260417e3cb",
+    "tool": "get_situational_items",
+    "sample": null,
+    "text": "troll_warlord · Mjollnir против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия. troll_warlord · Maelstrom против phantom_lancer (Juxtapose). Урон задевает несколько иллюзий, когда они находятся в области действия.",
+    "value": null,
+    "available": true
+   }
+  }
+ }
+]

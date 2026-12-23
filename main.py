@@ -7,7 +7,8 @@ from fastapi.staticfiles import StaticFiles
 from fastapi import FastAPI
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator, model_validator
 
-from draft.agents import items, lanes
+from draft.service import process
+from draft.config import Config
 from draft.orchestrator import recommend
 from draft.results import DraftRecommendations
 
@@ -70,14 +71,18 @@ async def recommendations(draft: DraftContext) -> DraftRecommendations:
     return recommend(draft, snapshot, lane_data["pairs"])
 
 
+class AnalysisContext(DraftContext):
+    analysis_mode: Literal["auto","rules","single_agent","multi_agent"]="auto"
+
+
 @app.post("/analysis")
-async def analysis(draft: DraftContext):
-    from draft.review import analyze
-    ranking = recommend(draft, snapshot, lane_data["pairs"])
-    builds = {p.hero: items.build(p.hero, draft) for p in ranking.recommendations} if draft.method == "draft_score" else {}
-    reviews = await analyze(draft, ranking, builds) if builds else []
-    return {**ranking.model_dump(), "reviews": reviews, "builds": builds, "lanes": lanes.report(draft, lane_data["pairs"]),
-            "lane_week": lane_data["week"]}
+async def analysis(draft: AnalysisContext):
+    return await process(draft,snapshot,lane_data)
+
+
+@app.get("/health")
+def health():
+    return dict(status="ok",version=snapshot["data_version"],heroes=len(hero_names),model_configured=Config.load().enabled)
 
 
 @app.get("/heroes")
